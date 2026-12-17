@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File đề kiểm tra – Chương 5</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0b0c0e; --ink: #f0ede6; --muted: #8a8780; --line: #222327; --card: #13141a;
+      --gold: #c9a84c; --green: #3db87a; --red: #e0645a;
+    }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; padding: 2rem 1rem 4rem; }
+    main { max-width: 820px; margin: 0 auto; }
+    h1 { font-size: 1.8rem; margin-bottom: .3rem; }
+    .sub { color: var(--muted); margin-bottom: 1.5rem; }
+    .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.3rem; margin-bottom: 1.2rem; }
+    .box h2 { font-size: 1rem; color: var(--gold); margin-bottom: .5rem; }
+    .box ol { padding-left: 1.2rem; color: var(--muted); font-size: .92rem; }
+    .box li { margin-bottom: .25rem; }
+    code { background: #1d1f27; padding: 1px 6px; border-radius: 4px; font-size: .88em; color: var(--ink); }
+    #status { border-radius: 12px; padding: 1rem 1.3rem; margin-bottom: 1.5rem; font-weight: 600; }
+    #status.ok { background: rgba(61,184,122,.1); border: 1px solid rgba(61,184,122,.35); color: var(--green); }
+    #status.err { background: rgba(224,100,90,.1); border: 1px solid rgba(224,100,90,.4); color: var(--red); }
+    #status ul { margin: .5rem 0 0 1.2rem; font-weight: 400; font-size: .92rem; }
+    .sec-title { margin: 1.6rem 0 .6rem; padding: .3rem .8rem; border-left: 3px solid var(--gold); color: var(--gold); font-weight: 600; }
+    .q { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem; margin-bottom: .6rem; font-size: .93rem; }
+    .q .qt { margin-bottom: .4rem; }
+    .q .n { color: var(--gold); font-weight: 700; margin-right: .3rem; }
+    .q .o { color: var(--muted); padding-left: .6rem; }
+    .q .o.right { color: var(--green); font-weight: 600; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>📄 File đề kiểm tra</h1>
+  <p class="sub">Bộ câu hỏi riêng của Chương 5 – Thế điện cực và pin Galvani. Các trang khác chỉ lo giao diện và tự đọc đề từ file này.</p>
+
+  <div class="box">
+    <h2>Cách thay đề</h2>
+    <ol>
+      <li>Mở file này bằng trình soạn thảo, sửa khối <code>const EXAM = { ... }</code> ngay bên dưới.</li>
+      <li>Mỗi câu hỏi nằm trên một dòng; <code>ans</code> là chữ cái của đáp án đúng ("A", "B", "C" hoặc "D").</li>
+      <li>Số thứ tự câu tự đánh theo vị trí, không cần gõ "Câu 1." vào nội dung.</li>
+      <li>Chỉ viết chữ thường, đừng chèn thẻ HTML hay ký tự &lt; &gt; vào nội dung.</li>
+      <li>Lưu file rồi mở lại trang này: ô bên dưới báo xanh là đề hợp lệ, báo đỏ sẽ chỉ rõ câu nào sai.</li>
+    </ol>
+  </div>
+
+  <div id="status"></div>
+  <div id="preview"></div>
+</main>
+
+<!-- ============================================================
+     KHỐI ĐỀ — CHỈ SỬA TRONG KHỐI NÀY
+     ============================================================ -->
+<script id="exam-data">
+const EXAM = {
+  "subject": "Hóa học",
+  "grade": "Lớp 12 · Chương 5",
+  "topics": [
+    "thế điện cực chuẩn",
+    "pin Galvani"
+  ],
+  "minutes": 20,
+  "randomCount": 10,
+  "pickMax": 28,
+  "sections": [
+    {
+      "id": "I",
+      "label": "Phần I – Thế điện cực và phản ứng oxi hóa - khử",
+      "hint": "",
+      "instruction": "I. Thế điện cực và phản ứng oxi hóa - khử"
+    },
+    {
+      "id": "II",
+      "label": "Phần II – Pin Galvani",
+      "hint": "",
+      "instruction": "II. Pin Galvani"
+    }
+  ],
+  // Câu 6: bản gốc không có phương án đúng; thay D thành Cu2+/Cu để câu có đáp án hợp lệ.
+  "questions": [
+    {
+      "sec": "I",
+      "q": "Cặp oxi hoá - khử nào dưới đây bị viết sai?",
+      "opts": [
+        "Cr2+/Cr3+.",
+        "Fe3+/Fe2+.",
+        "Na+/Na.",
+        "Mg2+/Mg."
+      ],
+      "ans": "A"
+    },
+    {
+      "sec": "I",
+      "q": "Kí hiệu cặp oxi hoá - khử ứng với quá trình Fe3+ + 1e -> Fe2+ là",
+      "opts": [
+        "Fe3+/Fe2+.",
+        "Fe2+/Fe.",
+        "Fe3+/Fe.",
+        "Fe2+/Fe3+."
+      ],
+      "ans": "A"
+    },
+    {
+      "sec": "I",
+      "q": "Trong các cặp oxi hoá khử sau đây, dạng khử của cặp nào có tính khử mạnh nhất?",
+      "opts": [
+        "Ag+/Ag.",
+        "Fe2+/Fe.",
+        "Zn2+/Zn.",
+        "Pb2+/Pb."
+      ],
+      "ans": "C"
+    },
+    {
+      "sec": "I",
+      "q": "Trong các cặp oxi hoá khử sau đây, dạng oxi hoá của cặp nào có tính oxi hoá mạnh nhất?",
+      "opts": [
+        "Li+/Li.",
+        "Fe2+/Fe.",
+        "Na+/Na.",
+        "Mg2+/Mg."
+      ],
+      "ans": "A"
+    },
+    {
+      "sec": "I",
+      "q": "Giá trị thế điện cực chuẩn của cặp oxi hoá - khử nào được quy ước bằng 0V?",
+      "opts": [
+        "Na+/Na.",
+        "2H+/H2.",
+        "Al3+/Al.",
+        "Zn2+/Zn."
+      ],
+      "ans": "B"
+    },
+    {
+      "sec": "I",
+      "q": "Cặp oxi hoá - khử nào sau đây có giá trị thế điện cực chuẩn lớn hơn 0?",
+      "opts": [
+        "Na+/Na.",
+        "Fe2+/Fe.",
+        "Ba2+/Ba.",
+        "Cu2+/Cu"
+      ],
+      "ans": "D"
+    },
+    {
+      "sec": "I",
+      "q": "Cặp oxi hoá - khử nào sau đây có giá trị thế điện cực chuẩn nhỏ nhất?",
+      "opts": [
+        "Mg2+/Mg.",
+        "Fe2+/Fe.",
+        "Na+/Na.",
+        "Al3+/Al."
+      ],
+      "ans": "A"
+    },
+    {
+      "sec": "I",
+      "q": "Xét ba cặp oxi hoá khử: Mg2+/Mg, Fe2+/Fe và Cu2+/Cu. Kết luận nào sau đây không đúng?",
+      "opts": [
+        "Cu2+ có tính oxi hoá mạnh hơn Fe2+.",
+        "Fe có tính khử mạnh hơn Cu.",
+        "Cu2+ có tính oxi hoá yếu hơn Mg2+.",
+        "Fe có tính khử yếu hơn Mg."
+      ],
+      "ans": "C"
+    },
+    {
+      "sec": "I",
+      "q": "Cho thứ tự sắp xếp các cặp oxi hoá - khử trong dãy điện hoá: Mg2+/Mg, H2O/H2, 2H+/H2, Ag+/Ag. Cặp oxi hoá - khử có giá trị thế điện cực chuẩn lớn nhất trong dãy là",
+      "opts": [
+        "2H+/H2.",
+        "Ag+/Ag.",
+        "H2O/H2.",
+        "Mg2+/Mg."
+      ],
+      "ans": "B"
+    },
+    {
+      "sec": "I",
+      "q": "Cho các cặp oxi hoá - khử được sắp xếp theo chiều tăng dần thế điện cực tiêu chuẩn: Fe2+/Fe, Cu2+/Cu, Fe3+/Fe2+. Phát biểu nào sau đây là đúng?",
+      "opts": [
+        "Fe2+ oxi hoá được Cu thành Cu2+.",
+        "Cu2+ oxi hoá được Fe2+ thành Fe3+.",
+        "Fe3+ oxi hoá được Cu thành Cu2+.",
+        "Cu khử được Fe3+ thành Fe."
+      ],
+      "ans": "C"
+    },
+    {
+      "sec": "I",
+      "q": "Cho thứ tự trong dãy điện hoá của một cặp oxi hoá - khử như sau: Al3+/Al; Zn2+/Zn; Fe2+/Fe; Pb2+/Pb; Ag+/Ag. Phát biểu nào sau đây là đúng?",
+      "opts": [
+        "Pb có thể khử Zn2+ trong dung dịch.",
+        "Ag có thể khử Zn2+ trong dung dịch.",
+        "Fe có thể khử Zn2+ trong dung dịch.",
+        "Al có thể khử Zn2+ trong dung dịch."
+      ],
+      "ans": "D"
+    },
+    {
+      "sec": "I",
+      "q": "Cho thứ tự sắp xếp một số cặp oxi hoá - khử trong dãy điện hoá: Al3+/Al, Fe2+/Fe, Sn2+/Sn, Cu2+/Cu. Ở điều kiện thích hợp, cặp chất nào sau đây phản ứng được với nhau?",
+      "opts": [
+        "Fe và CuSO4.",
+        "Fe và Al2(SO4)3.",
+        "Sn và FeSO4.",
+        "Cu và SnSO4."
+      ],
+      "ans": "A"
+    },
+    {
+      "sec": "I",
+      "q": "Xét hai phản ứng oxi hoá - khử sau ở điều kiện chuẩn: Zn + Cu2+ -> Zn2+ + Cu (1); Cu + Ag+ -> Cu2+ + Ag (2). Phát biểu nào sau đây không đúng?",
+      "opts": [
+        "Thế điện cực tiêu chuẩn của Zn2+/Zn lớn hơn thế điện cực tiêu chuẩn của Ag+/Ag.",
+        "Thế điện cực tiêu chuẩn của Cu2+/Cu nhỏ hơn thế điện cực tiêu chuẩn của Ag+/Ag.",
+        "Ag+ có thể oxi hoá Zn.",
+        "Cu khử được Ag+ trong dung dịch."
+      ],
+      "ans": "A"
+    },
+    {
+      "sec": "II",
+      "q": "Cho phản ứng trong một pin Galvani như sau: 2Cr + 3Cu2+ -> 2Cr3+ + 3Cu. Quá trình xảy ra ở cực dương là",
+      "opts": [
+        "Cu2+ + 2e -> Cu.",
+        "Cr3+ + 3e -> Cr.",
+        "Cr -> Cr3+ + 3e.",
+        "Cu -> Cu2+ + 2e."
+      ],
+      "ans": "A"
+    },
+    {
+      "sec": "II",
+      "q": "Cho một pin điện hoá được tạo bởi các cặp oxi hoá khử Fe2+/Fe, Ag+/Ag ở điều kiện chuẩn. Quá trình xảy ra ở cực âm (anode) khi pin hoạt động là",
+      "opts": [
+        "Fe -> Fe2+ + 2e.",
+        "Fe2+ + 2e -> Fe.",
+        "Ag+ + 1e -> Ag.",
+        "Ag -> Ag+ + 1e."
+      ],
+      "ans": "A"
+    },
+    {
+      "sec": "II",
+      "q": "Trong quá trình hoạt động của pin điện Ni-Cu, quá trình xảy ra ở cực dương (cathode) là",
+      "opts": [
+        "Ni -> Ni2+ + 2e.",
+        "Cu -> Cu2+ + 2e.",
+        "Cu2+ + 2e -> Cu.",
+        "Ni2+ + 2e -> Ni."
+      ],
+      "ans": "C"
+    },
+    {
+      "sec": "II",
+      "q": "Cho một pin điện hoá được tạo bởi các cặp oxi hoá khử Cu2+/Cu, Ag+/Ag ở điều kiện chuẩn. Quá trình xảy ra ở cathode khi pin hoạt động là",
+      "opts": [
+        "Cu -> Cu2+ + 2e.",
+        "Cu2+ + 2e -> Cu.",
+        "Ag+ + 1e -> Ag.",
+        "Ag -> Ag+ + 1e."
+      ],
+      "ans": "C"
+    },
+    {
+      "sec": "II",
+      "q": "Phát biểu nào sau đây là đúng khi nói về pin Galvani?",
+      "opts": [
+        "Anode là điện cực dương.",
+        "Cathode là điện cực âm.",
+        "Ở điện cực âm xảy ra quá trình oxi hóa.",
+        "Dòng electron di chuyển từ cathode sang anode."
+      ],
+      "ans": "C"
+    },
+    {
+      "sec": "II",
+      "q": "Trong pin điện hoá, quá trình khử",
+      "opts": [
+        "xảy ra ở cực âm.",
+        "xảy ra ở cực dương.",
+        "xảy ra ở cực âm và cực dương.",
+        "không xảy ra ở cả cực âm và cực dương."
+      ],
+      "ans": "B"
+    },
+    {
+      "sec": "II",
+      "q": "Trong quá trình hoạt động của pin điện Zn-Cu, dòng electron di chuyển từ",
+      "opts": [
+        "cực kẽm sang cực đồng.",
+        "cực bên phải sang cực bên trái.",
+        "cathode sang anode.",
+        "cực dương sang cực âm."
+      ],
+      "ans": "A"
+    },
+    {
+      "sec": "II",
+      "q": "Trong quá trình hoạt động của pin điện Cu-Ag,",
+      "opts": [
+        "nồng độ Ag+ tăng lên.",
+        "điện cực Cu là cathode.",
+        "điện cực đồng bị giảm khối lượng.",
+        "điện cực Ag là anode."
+      ],
+      "ans": "C"
+    },
+    {
+      "sec": "II",
+      "q": "Phản ứng hoá học xảy ra trong pin điện hoá Sn-Cu: Sn + Cu2+ -> Sn2+ + Cu. Trong quá trình hoạt động của pin điện hoá, nhận định nào sau đây là đúng?",
+      "opts": [
+        "Khối lượng của điện cực Sn tăng.",
+        "Nồng độ Sn2+ trong dung dịch tăng.",
+        "Khối lượng của điện cực Cu giảm.",
+        "Nồng độ Cu2+ trong dung dịch tăng."
+      ],
+      "ans": "B"
+    },
+    {
+      "sec": "II",
+      "q": "Khi pin Galvani Zn-Cu hoạt động thì nồng độ",
+      "opts": [
+        "Cu2+ giảm, Zn2+ tăng.",
+        "Cu2+ giảm, Zn2+ giảm.",
+        "Cu2+ tăng, Zn2+ tăng.",
+        "Cu2+ tăng, Zn2+ giảm."
+      ],
+      "ans": "A"
+    },
+    {
+      "sec": "II",
+      "q": "Trong quá trình hoạt động của pin điện hoá Zn-Cu, nhận định nào sau đây đúng về vai trò của cầu muối?",
+      "opts": [
+        "Ngăn cách hai dung dịch chất điện li.",
+        "Cho dòng electron chạy qua.",
+        "Trung hoà điện tích ở mỗi dung dịch điện li.",
+        "Đóng kín mạch điện."
+      ],
+      "ans": "C"
+    },
+    {
+      "sec": "II",
+      "q": "Sức điện động của pin điện hoá được đo bằng dụng cụ nào?",
+      "opts": [
+        "Ampe kế.",
+        "Nhiệt kế.",
+        "Vôn kế.",
+        "Thủy lực kế."
+      ],
+      "ans": "C"
+    },
+    {
+      "sec": "II",
+      "q": "Cho biết thế điện cực chuẩn của một số cặp oxi hoá - khử: Al3+/Al (-1,676V), Ag+/Ag (+0,799V), Mg2+/Mg (-2,356V), Fe2+/Fe (-0,44V). Số kim loại khử được ion H+ thành khí H2 ở điều kiện chuẩn là",
+      "opts": [
+        "1.",
+        "2.",
+        "3.",
+        "4."
+      ],
+      "ans": "D"
+    },
+    {
+      "sec": "II",
+      "q": "Cho biết E0(Pb2+/Pb) = -0,126V; E0(Ag+/Ag) = +0,799V. Phát biểu nào sau đây đúng?",
+      "opts": [
+        "Sức điện động chuẩn của pin là 0,673V.",
+        "Ion Ag+ có tính oxi hoá yếu hơn ion Pb2+.",
+        "Cho Pb vào AgCl thì xảy ra phản ứng: Pb + 2AgCl -> PbCl2 + 2Ag.",
+        "Tính oxi hoá của Ag+ mạnh hơn tính oxi hoá của Pb2+."
+      ],
+      "ans": "D"
+    },
+    {
+      "sec": "II",
+      "q": "Cho biết E0(Xm+/X) < E0(Yn+/Y). Phát biểu nào sau đây đúng?",
+      "opts": [
+        "Tính khử của X yếu hơn tính khử của Y.",
+        "Tính khử của X mạnh hơn tính khử của Y.",
+        "Kim loại Y khử được ion Xm+ trong dung dịch.",
+        "Ion Yn+ oxi hoá được kim loại X."
+      ],
+      "ans": "B"
+    }
+  ]
+};
+</script>
+<!-- ============================ HẾT KHỐI ĐỀ ============================ -->
+
+<script src="exam-loader.js"></script>
+<script>
+(function () {
+  var inFrame = window.parent !== window;
+
+  function send(msg) {
+    try { window.parent.postMessage(msg, '*'); return true; } catch (e) { return false; }
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function showErrors(list) {
+    var s = document.getElementById('status');
+    s.className = 'err';
+    s.textContent = '✗ Đề chưa hợp lệ, cần sửa:';
+    var ul = el('ul');
+    list.forEach(function (m) { ul.appendChild(el('li', null, m)); });
+    s.appendChild(ul);
+  }
+
+  // Lỗi cú pháp (thiếu dấu phẩy, thiếu ngoặc...) làm khối EXAM không chạy được
+  if (typeof EXAM === 'undefined') {
+    var msg = 'File đề bị lỗi cú pháp (thường là thiếu dấu phẩy, thừa/thiếu ngoặc hoặc dấu nháy). ' +
+              'Bấm F12, chọn thẻ Console để xem dòng bị lỗi.';
+    showErrors([msg]);
+    if (inFrame) send({ type: 'exam-error', message: msg });
+    return;
+  }
+  if (typeof ExamLoader === 'undefined') {
+    showErrors(['Không tìm thấy file exam-loader.js cùng thư mục.']);
+    if (inFrame) send({ type: 'exam-error', message: 'Không tìm thấy file exam-loader.js cùng thư mục.' });
+    return;
+  }
+
+  // Khi được trang giao diện mở trong khung ẩn: gửi đề về cho trang đó
+  function sendExam() {
+    if (!send({ type: 'exam-data', exam: EXAM })) {
+      send({ type: 'exam-error', message: 'Không gửi được dữ liệu đề (đề chứa giá trị không phải chữ/số/danh sách).' });
+    }
+  }
+  if (inFrame) {
+    sendExam();
+    window.addEventListener('message', function (ev) {
+      if (ev.data && ev.data.type === 'exam-request') sendExam();
+    });
+  }
+
+  // Khi mở trực tiếp: kiểm tra đề và hiện bản xem trước
+  var r = ExamLoader.normalize(EXAM);
+  if (r.errors.length) { showErrors(r.errors); return; }
+
+  var exam = r.exam;
+  var s = document.getElementById('status');
+  s.className = 'ok';
+  s.textContent = '✓ Đề hợp lệ: ' + exam.total + ' câu · ' + exam.sectionCount + ' phần · ' + exam.minutes + ' phút';
+
+  var preview = document.getElementById('preview');
+  exam.sections.forEach(function (sec) {
+    var qs = exam.questions.filter(function (q) { return q.sec === sec.id; });
+    if (!qs.length) return;
+    preview.appendChild(el('div', 'sec-title', sec.instruction || sec.label));
+    qs.forEach(function (q) {
+      var card = el('div', 'q');
+      var t = el('div', 'qt');
+      t.appendChild(el('span', 'n', 'Q' + q.n));
+      t.appendChild(document.createTextNode(q.q || sec.hint || ''));
+      card.appendChild(t);
+      q.opts.forEach(function (o, i) {
+        var right = i === q.ans;
+        card.appendChild(el('div', 'o' + (right ? ' right' : ''), ExamLoader.LETTERS[i] + '. ' + o + (right ? '  ✓' : '')));
+      });
+      preview.appendChild(card);
+    });
+  });
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

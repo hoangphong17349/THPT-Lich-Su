@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đề ôn tập học kì I – Hóa học 12</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg:#0b0c0e; --ink:#f0ede6; --muted:#8a8780; --line:#222327; --card:#13141a; --gold:#c9a84c; --green:#3db87a; --red:#e0645a; }
+    body { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; padding:2rem 1rem 4rem; }
+    main { max-width:820px; margin:0 auto; }
+    h1 { font-size:1.8rem; margin-bottom:.3rem; }
+    .sub { color:var(--muted); margin-bottom:1.5rem; }
+    .box,.q { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1rem 1.2rem; margin-bottom:.8rem; }
+    .box h2 { font-size:1rem; color:var(--gold); margin-bottom:.4rem; }
+    #status { border-radius:12px; padding:1rem 1.2rem; margin-bottom:1.5rem; font-weight:600; }
+    #status.ok { background:rgba(61,184,122,.1); border:1px solid rgba(61,184,122,.35); color:var(--green); }
+    #status.err { background:rgba(224,100,90,.1); border:1px solid rgba(224,100,90,.4); color:var(--red); }
+    .sec-title { margin:1.6rem 0 .6rem; padding:.3rem .8rem; border-left:3px solid var(--gold); color:var(--gold); font-weight:600; }
+    .q { border-radius:10px; padding:.8rem 1rem; font-size:.93rem; }
+    .q .qt { margin-bottom:.4rem; }
+    .q .n { color:var(--gold); font-weight:700; margin-right:.3rem; }
+    .q .o { color:var(--muted); padding-left:.6rem; }
+    .q .o.right { color:var(--green); font-weight:600; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Đề ôn tập học kì I</h1>
+  <p class="sub">Bộ câu hỏi tổng hợp riêng, tách biệt với Chương 4 và Chương 5.</p>
+  <div class="box"><h2>Ôn tập Hóa học 12</h2><p>Đề gồm 18 câu trắc nghiệm tổng hợp. Đáp án đúng được đánh dấu trong phần xem trước bên dưới.</p></div>
+  <div id="status"></div>
+  <div id="preview"></div>
+</main>
+<script id="exam-data">
+const EXAM = {
+  "subject": "Hóa học",
+  "grade": "Lớp 12 · Ôn tập HKI",
+  "topics": ["ôn tập học kì I"],
+  "minutes": 20,
+  "randomCount": 10,
+  "pickMax": 18,
+  "sections": [{
+    "id": "I",
+    "label": "Ôn tập HKI — Tổng hợp kiến thức",
+    "hint": "",
+    "instruction": "Ôn tập học kì I — Tổng hợp kiến thức"
+  }],
+  "questions": [
+    { "sec":"I", "q":"Thủy phân không hoàn toàn một pentapeptide X mạch hở thu được các sản phẩm gồm: Gly-Ala, Ala-Val, Val-Ala, Ala-Gly và Val-Gly. Công thức cấu tạo có thể có của X là:", "opts":["Gly-Ala-Val-Ala-Gly.","Ala-Gly-Val-Ala-Gly.","Gly-Ala-Ala-Val-Gly.","Val-Ala-Gly-Ala-Gly."], "ans":"A" },
+    { "sec":"I", "q":"Công thức cấu tạo nào sau đây ứng với alanine?", "opts":["H2N-CH2-COOH.","CH3-CH(NH2)-COOH.","CH3-CH(CH3)-CH(NH2)-COOH.","HOOC-[CH2]2-CH(NH2)-COOH."], "ans":"B" },
+    { "sec":"I", "q":"Biện pháp nào sau đây không góp phần giảm thiểu ô nhiễm môi trường do rác thải nhựa?", "opts":["Phân loại rác thải nhựa tại nguồn để thuận lợi cho việc tái chế.","Đốt trực tiếp toàn bộ rác thải nhựa tại các bãi rác lộ thiên.","Tăng cường sử dụng túi vải, hộp thủy tinh thay cho túi nylon dùng một lần.","Nghiên cứu và sử dụng các loại polymer có khả năng phân hủy sinh học."], "ans":"B" },
+    { "sec":"I", "q":"Loại tơ nào sau đây thuộc loại tơ bán tổng hợp (tơ nhân tạo)?", "opts":["Tơ tằm.","Tơ nylon-6,6.","Tơ visco.","Tơ nitron (olon)."], "ans":"C" },
+    { "sec":"I", "q":"Chất nào sau đây có phản ứng màu biuret (tạo dung dịch màu tím đặc trưng với Cu(OH)2 trong môi trường kiềm)?", "opts":["Gly-Ala.","Gly-Ala-Val.","Alanine.","Glucose."], "ans":"B" },
+    { "sec":"I", "q":"Trong cấu tạo của một pin điện hóa Galvani gồm hai cặp oxi hóa - khử, bộ phận nào có vai trò đóng kín mạch điện và duy trì sự trung hòa điện tích của hai dung dịch chất điện li?", "opts":["Dây dẫn điện.","Cầu muối.","Vôn kế.","Thanh kim loại đóng vai trò cathode."], "ans":"B" },
+    { "sec":"I", "q":"Cho thế điện cực chuẩn của các cặp oxi hóa - khử sau: E(Fe2+/Fe) = -0,44V; E(Cu2+/Cu) = +0,34V; E(Ag+/Ag) = +0,80V. Phản ứng nào sau đây xảy ra được ở điều kiện chuẩn?", "opts":["Cu + Fe2+ -> Cu2+ + Fe.","Fe + 2Ag+ -> Fe2+ + 2Ag.","2Ag + Cu2+ -> 2Ag+ + Cu.","2Ag + Fe2+ -> 2Ag+ + Fe."], "ans":"B" },
+    { "sec":"I", "q":"Tên gọi của ester có công thức cấu tạo CH3COOC2H5 là:", "opts":["Methyl acetate.","Ethyl formate.","Ethyl acetate.","Methyl propionate."], "ans":"C" },
+    { "sec":"I", "q":"Dựa vào thế điện cực chuẩn: E(Zn2+/Zn) = -0,76V; E(Ni2+/Ni) = -0,26V; E(Pb2+/Pb) = -0,13V; E(Cu2+/Cu) = +0,34V. Ion kim loại có tính oxi hóa mạnh nhất là:", "opts":["Zn2+.","Ni2+.","Pb2+.","Cu2+."], "ans":"D" },
+    { "sec":"I", "q":"Amine nào sau đây là amine bậc hai?", "opts":["CH3NH2.","CH3-NH-CH3.","(CH3)3N.","C6H5NH2."], "ans":"B" },
+    { "sec":"I", "q":"Trong pin điện hóa Zn-Cu hoạt động ở điều kiện chuẩn, quá trình xảy ra tại điện cực dương (cathode) là:", "opts":["Zn -> Zn2+ + 2e.","Cu -> Cu2+ + 2e.","Cu2+ + 2e -> Cu.","Zn2+ + 2e -> Zn."], "ans":"C" },
+    { "sec":"I", "q":"Carbohydrate nào sau đây thuộc loại disaccharide?", "opts":["Glucose.","Fructose.","Saccharose.","Tinh bột."], "ans":"C" },
+    { "sec":"I", "q":"Phản ứng nào sau đây là phản ứng giữ nguyên mạch polymer?", "opts":["Thủy phân tinh bột trong môi trường acid.","Lưu hóa cao su thiên nhiên bằng sulfur.","Xà phòng hóa poly(vinyl acetate) bằng dung dịch NaOH đun nóng.","Nhiệt phân polystyrene thu được styrene."], "ans":"C" },
+    { "sec":"I", "q":"Để phân biệt hai dung dịch riêng biệt gồm glucose và hồ tinh bột, có thể dùng thuốc thử nào sau đây?", "opts":["Dung dịch NaCl.","Dung dịch I2 trong KI.","Nước cất.","Dung dịch HCl."], "ans":"B" },
+    { "sec":"I", "q":"Khi đặt dung dịch lysine (pI=9,7) vào trong điện trường ở môi trường có pH=6,0, các ion lysine sẽ:", "opts":["Không di chuyển.","Tồn tại chủ yếu dưới dạng anion và di chuyển về cực dương (anode).","Tồn tại chủ yếu dưới dạng cation và di chuyển về cực âm (cathode).","Bị kết tủa hoàn toàn ở giữa bản điện di."], "ans":"C" },
+    { "sec":"I", "q":"Polymer nào sau đây được điều chế bằng phản ứng trùng ngưng?", "opts":["Polyethylene (PE).","Poly(vinyl chloride) (PVC).","Nylon-6,6.","Polystyrene (PS)."], "ans":"C" },
+    { "sec":"I", "q":"Phát biểu nào sau đây đúng về tính chất vật lí của protein?", "opts":["Tất cả các loại protein đều tan tốt trong nước lạnh.","Protein dạng sợi như keratin (tóc, móng), collagen không tan trong nước.","Albumin (lòng trắng trứng) không bị đông tụ khi đun nóng.","Protein dạng cầu không tan trong nước và các dung dịch muối loãng."], "ans":"B" },
+    { "sec":"I", "q":"Monomer dùng để điều chế poly(vinyl chloride) (PVC) là:", "opts":["CH2=CH2.","CH2=CH-Cl.","CH2=CH-CH3.","CH2=CH-C6H5."], "ans":"B" }
+  ]
+};
+</script>
+<script src="exam-loader.js"></script>
+<script>
+(function () {
+  var inFrame = window.parent !== window;
+  function send(message) { try { window.parent.postMessage(message, '*'); return true; } catch (e) { return false; } }
+  function showErrors(messages) {
+    var status = document.getElementById('status');
+    status.className = 'err';
+    status.textContent = 'Đề chưa hợp lệ: ' + messages.join(' ');
+    if (inFrame) send({ type:'exam-error', message:messages.join(' ') });
+  }
+  if (typeof EXAM === 'undefined' || typeof ExamLoader === 'undefined') {
+    showErrors(['Không tải được dữ liệu đề hoặc exam-loader.js.']);
+    return;
+  }
+  function sendExam() { send({ type:'exam-data', exam:EXAM }); }
+  if (inFrame) {
+    sendExam();
+    window.addEventListener('message', function (event) {
+      if (event.data && event.data.type === 'exam-request') sendExam();
+    });
+  }
+  var result = ExamLoader.normalize(EXAM);
+  if (result.errors.length) { showErrors(result.errors); return; }
+  var exam = result.exam;
+  var status = document.getElementById('status');
+  status.className = 'ok';
+  status.textContent = 'Đề hợp lệ: ' + exam.total + ' câu · ' + exam.minutes + ' phút';
+  var preview = document.getElementById('preview');
+  exam.sections.forEach(function (section) {
+    var questions = exam.questions.filter(function (question) { return question.sec === section.id; });
+    if (!questions.length) return;
+    var heading = document.createElement('div');
+    heading.className = 'sec-title';
+    heading.textContent = section.instruction || section.label;
+    preview.appendChild(heading);
+    questions.forEach(function (question) {
+      var card = document.createElement('div');
+      card.className = 'q';
+      var title = document.createElement('div');
+      title.className = 'qt';
+      var number = document.createElement('span');
+      number.className = 'n';
+      number.textContent = 'Câu ' + question.n + '.';
+      title.appendChild(number);
+      title.appendChild(document.createTextNode(question.q));
+      card.appendChild(title);
+      question.opts.forEach(function (option, index) {
+        var answer = document.createElement('div');
+        answer.className = 'o' + (index === question.ans ? ' right' : '');
+        answer.textContent = ExamLoader.LETTERS[index] + '. ' + option + (index === question.ans ? ' ✓' : '');
+        card.appendChild(answer);
+      });
+      preview.appendChild(card);
+    });
+  });
+})();
+</script>
+</body>
+</html>
