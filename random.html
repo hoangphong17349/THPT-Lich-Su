@@ -516,6 +516,46 @@ function renderQuestion() {
   const opts = document.getElementById('options');
   opts.innerHTML = '';
 
+  if (item.type === 'tf') {
+    /* Câu Đúng/Sai: hiện đủ các ý a) b) c) d), mỗi ý chọn Đúng hoặc Sai */
+    item.parts.forEach((part, pi) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'tf-group';
+      wrap.style.cssText = 'margin:0.6rem 0;padding:0.6rem 0.8rem;border:1px dashed var(--border);border-radius:10px';
+
+      const st = document.createElement('div');
+      st.style.cssText = 'margin-bottom:0.45rem;font-size:0.95rem';
+      st.innerHTML = `<strong>${part.l})</strong> ${part.text}`;
+      wrap.appendChild(st);
+
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;gap:0.6rem';
+      ['Đúng', 'Sai'].forEach((lab, vi) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.style.flex = '1';
+        btn.dataset.pi = pi;
+        btn.dataset.vi = vi;
+        btn.innerHTML = `<span class="letter">${vi === 0 ? '✓' : '✗'}</span> ${lab}`;
+        btn.onclick = () => selectAnswer(pi, vi);
+        row.appendChild(btn);
+      });
+      wrap.appendChild(row);
+
+      const fb = document.createElement('div');
+      fb.className = 'feedback';
+      fb.id = `fb-${pi}`;
+      wrap.appendChild(fb);
+
+      opts.appendChild(wrap);
+    });
+
+    const card = document.getElementById('q-card');
+    card.style.animation = 'none';
+    requestAnimationFrame(() => { card.style.animation = ''; });
+    return;
+  }
+
   item.opts.forEach((opt, oi) => {
     const btn = document.createElement('button');
     btn.className = 'opt-btn';
@@ -530,11 +570,44 @@ function renderQuestion() {
   requestAnimationFrame(() => { card.style.animation = ''; });
 }
 
-function selectAnswer(chosen) {
+function selectAnswer(pi, vi) {
   if (answered) return;
-  answered = true;
-
   const item = batch[current];
+  const part = item.type === 'tf' ? item.parts[pi] : null;
+  const chosen = item.type === 'tf' ? vi : pi;   // với câu thường: pi = vị trí đáp án
+
+  if (item.type === 'tf') {
+    // khoá toàn bộ nút của câu này
+    document.querySelectorAll('#options .opt-btn').forEach(b => b.disabled = true);
+    const btns = document.querySelectorAll(`#options .opt-btn[data-pi="${pi}"]`);
+    const feedback = document.getElementById(`fb-${pi}`);
+
+    if (chosen === part.ans) {
+      btns[chosen].classList.add('correct');
+      feedback.className = 'feedback correct';
+      feedback.textContent = '✓ Chính xác!';
+    } else {
+      btns[chosen].classList.add('wrong');
+      btns[part.ans].classList.add('correct');
+      feedback.className = 'feedback wrong';
+      feedback.textContent = `✗ Sai! Đáp án đúng: ${part.ans === 0 ? 'Đúng' : 'Sai'}`;
+    }
+
+    item.parts[pi]._chosen = chosen;
+    // đã trả lời đủ các ý chưa?
+    if (item.parts.every(p => p._chosen !== undefined)) {
+      answered = true;
+      userAnswers.push({
+        type: 'tf', q: item.q, parts: item.parts.map(p => ({ l: p.l, text: p.text, ans: p.ans })),
+        chosenParts: item.parts.map(p => p._chosen)
+      });
+      item.parts.forEach(p => { delete p._chosen; });
+      document.getElementById('btn-next').style.display = 'inline-block';
+    }
+    return;
+  }
+
+  answered = true;
   const btns = document.querySelectorAll('.opt-btn');
   const feedback = document.getElementById('feedback');
   const btnNext = document.getElementById('btn-next');
@@ -568,8 +641,11 @@ function nextQuestion() {
 function showResult() {
   show('screen-result');
 
-  const total = userAnswers.length;
-  const correct = userAnswers.filter(a => a.chosen === a.ans).length;
+  const total = userAnswers.reduce((s, a) => s + (a.type === 'tf' ? a.parts.length : 1), 0);
+  const correct = userAnswers.reduce((s, a) => {
+    if (a.type === 'tf') return s + a.parts.filter((p, i) => a.chosenParts[i] === p.ans).length;
+    return s + (a.chosen === a.ans ? 1 : 0);
+  }, 0);
   const pct = Math.round((correct / total) * 100);
 
   // ring animation
@@ -598,6 +674,21 @@ function toggleReview() {
   box.innerHTML = '';
 
   userAnswers.forEach((a, i) => {
+    if (a.type === 'tf') {
+      const div = document.createElement('div');
+      div.className = 'review-item';
+      const head = `<div class="ri-q"><span class="dot"></span>${a.q}</div>`;
+      const rows = a.parts.map((p, pi) => {
+        const ok = a.chosenParts[pi] === p.ans;
+        return `<div class="ri-ans" style="padding-left:1rem">
+          ${!ok ? `<span class="wrong-a">${p.l}) Bạn chọn: ${a.chosenParts[pi] === 0 ? 'Đúng' : 'Sai'}</span><br>` : ''}
+          <span class="correct-a">✓ ${p.l}) ${p.text} — Đáp án: ${p.ans === 0 ? 'Đúng' : 'Sai'}</span>
+        </div>`;
+      }).join('');
+      div.innerHTML = head + rows;
+      box.appendChild(div);
+      return;
+    }
     const isCorrect = a.chosen === a.ans;
     const item = document.createElement('div');
     item.className = 'review-item';
@@ -627,11 +718,16 @@ function show(id) {
 /* ── KHỞI ĐỘNG: nạp đề ── */
 ExamLoader.load().then(exam => {
   ExamLoader.fill(exam);
-  ALL_QUESTIONS = exam.questions.map(x => ({ sec: x.sec, q: x.text, opts: x.opts, ans: x.ans }));
+  ALL_QUESTIONS = exam.questions.map(x => ({
+    sec: x.sec, type: x.type || 'mc', q: x.text,
+    opts: x.type === 'tf' ? [] : x.opts, ans: x.ans,
+    parts: x.type === 'tf' ? x.parts : null
+  }));
   SEC_LABELS = {};
   exam.sections.forEach(sec => { SEC_LABELS[sec.id] = sec.label; });
   BATCH_SIZE = exam.randomCount;
 }).catch(ExamLoader.fail);
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

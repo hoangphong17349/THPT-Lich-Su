@@ -78,7 +78,8 @@
         }
         if (item.q != null && !isStr(item.q)) { bad('Câu ' + n + ': "q" phải là chuỗi chữ.'); ok = false; }
 
-        /* ===== Dạng ĐÚNG/SAI: { type:"tf", statements:[...], ans:"TTFS" } ===== */
+        /* ===== Dạng ĐÚNG/SAI: { type:"tf", statements:[...], ans:"TTFS" } =====
+           Gom thành MỘT câu hỏi gồm các ý a) b) c) d), mỗi ý chọn Đúng/Sai. */
         if (item.type === 'tf') {
           var st = Array.isArray(item.statements) ? item.statements : item.opts;
           var fl = null;
@@ -94,17 +95,16 @@
             return;
           }
           var TF_L = ['a', 'b', 'c', 'd'];
-          if (ok) st.forEach(function (s, oi) {
-            var body = String(s).replace(/^[a-dA-D][\)\.]\s*/, '').trim();  // bỏ sẵn "a)" nếu có
-            var head = item.q ? item.q.trim() + ' — ' : '';
-            questions.push({
-              n: n, sec: item.sec, type: 'tf',
-              q: head + TF_L[oi] + ') ' + body,
-              hint: sectionById[item.sec].hint,
-              opts: ['Đúng', 'Sai'],
-              ans: fl[oi] ? 0 : 1,          // 0 = "Đúng" là đúng, 1 = "Sai" là đúng
-              text: 'Question ' + n + TF_L[oi].toUpperCase() + '. ' + head + TF_L[oi] + ') ' + body
-            });
+          if (ok) questions.push({
+            qn: n, n: n, sec: item.sec, type: 'tf',
+            q: item.q ? item.q.trim() : '',
+            hint: sectionById[item.sec].hint,
+            parts: st.map(function (s, oi) {
+              var body = String(s).replace(/^[a-dA-D][\)\.]\s*/, '').trim();  // bỏ sẵn "a)" nếu có
+              return { l: TF_L[oi], text: body, ans: fl[oi] ? 0 : 1 };   // 0 = "Đúng" là đúng, 1 = "Sai" là đúng
+            }),
+            opts: [],
+            ans: -1
           });
           return;
         }
@@ -132,6 +132,7 @@
         if (sec.hint && !/[.?!:]$/.test(body)) body += '.';
 
         questions.push({
+          qn: n,
           n: n,
           sec: item.sec,
           q: q,
@@ -143,10 +144,18 @@
       });
     }
 
-    // Đánh lại số câu liên tục sau khi tách ý Đúng/Sai
-    questions.forEach(function (q, j) {
-      q.n = j + 1;
-      q.text = 'Question ' + q.n + '. ' + String(q.text || q.q).replace(/^Question\s+\d+[a-d]?\.\s*/i, '');
+    // Đánh lại số câu: mỗi câu (kể cả câu Đúng/Sai gồm nhiều ý) chiếm MỘT số
+    var nextNum = 0, lastQn = null;
+    questions.forEach(function (q) {
+      if (q.qn !== lastQn) { nextNum++; lastQn = q.qn; }
+      q.n = nextNum;
+      if (q.type === 'tf') {
+        var head = [q.q, q.hint].filter(Boolean).join(' — ');
+        if (q.hint && !/[.?!:]$/.test(head)) head += '.';
+        q.text = 'Question ' + q.n + '. ' + head;
+      } else {
+        q.text = 'Question ' + q.n + '. ' + String(q.text || q.q).replace(/^Question\s+\d+[a-d]?\.\s*/i, '');
+      }
     });
 
     if (errors.length) return { exam: null, errors: errors };

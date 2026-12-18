@@ -329,6 +329,64 @@ function buildCard(idx, review) {
   qText.innerHTML = `<span class="question-num">${idx + 1}</span> ${item.q}`;
   card.appendChild(qText);
 
+  if (item.type === 'tf') {
+    /* Câu Đúng/Sai: hiện đủ các ý a) b) c) d), mỗi ý tích Đúng hoặc Sai */
+    item.parts.forEach((part, pi) => {
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'margin:0.5rem 0;padding:0.5rem 0.75rem;border:1px dashed var(--border);border-radius:7px';
+
+      const st = document.createElement('div');
+      st.style.cssText = 'font-size:0.9rem;margin-bottom:0.4rem';
+      st.innerHTML = `<strong>${part.l})</strong> ${part.text}`;
+      wrap.appendChild(st);
+
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;gap:1rem';
+      ['Đúng', 'Sai'].forEach((lab, vi) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'option-label';
+        lbl.innerHTML = `<input type="radio" name="q${idx}p${pi}" value="${vi}"> ${lab}`;
+        const input = lbl.querySelector('input');
+        input.checked = answers[idx] && answers[idx][pi] === vi;
+        if (review) {
+          input.disabled = true;
+          lbl.style.cursor = 'default';
+        } else {
+          input.addEventListener('change', () => {
+            if (!answers[idx]) answers[idx] = item.parts.map(() => null);
+            answers[idx][pi] = vi;
+            updateProgress();
+          });
+        }
+        row.appendChild(lbl);
+      });
+      wrap.appendChild(row);
+
+      if (review) {
+        const labels = row.querySelectorAll('.option-label');
+        const res = document.createElement('div');
+        const chosen = answers[idx] ? answers[idx][pi] : null;
+        if (chosen === null) {
+          res.className = 'result-msg unanswered';
+          res.textContent = '⚠️ Bạn chưa chọn đáp án!';
+          labels[part.ans].classList.add('correct');
+        } else if (chosen === part.ans) {
+          res.className = 'result-msg correct';
+          res.textContent = '✓ Chính xác!';
+          labels[chosen].classList.add('correct');
+        } else {
+          res.className = 'result-msg wrong';
+          res.textContent = `✗ Sai! Đáp án đúng: ${part.ans === 0 ? 'Đúng' : 'Sai'}`;
+          labels[chosen].classList.add('wrong');
+          labels[part.ans].classList.add('correct');
+        }
+        wrap.appendChild(res);
+      }
+      card.appendChild(wrap);
+    });
+    return card;
+  }
+
   const opts = document.createElement('div');
   opts.className = 'options';
   item.opts.forEach((opt, oi) => {
@@ -382,10 +440,17 @@ function render() {
   updateProgress();
 }
 
+function totalPoints() {
+  return questions.reduce((s, q) => s + (q.type === 'tf' ? q.parts.length : 1), 0);
+}
+
 function updateProgress() {
-  const answered = answers.filter(a => a !== null).length;
+  const answered = answers.reduce((s, a, i) => {
+    if (questions[i].type === 'tf') return s + (a ? a.filter(v => v !== null).length : 0);
+    return s + (a !== null ? 1 : 0);
+  }, 0);
   $('progressFill').style.width = `${((current + 1) / questions.length) * 100}%`;
-  $('progressLabel').textContent = `Câu ${current + 1} / ${questions.length}  ·  Đã trả lời ${answered}`;
+  $('progressLabel').textContent = `Câu ${current + 1} / ${questions.length}  ·  Đã trả lời ${answered} / ${totalPoints()} ý`;
 }
 
 function goPrev() {
@@ -409,8 +474,12 @@ function goNext() {
 }
 
 function finish() {
-  const correct = questions.filter((q, i) => answers[i] === q.ans).length;
-  const pct = Math.round((correct / questions.length) * 100);
+  let correct = 0;
+  questions.forEach((q, i) => {
+    if (q.type === 'tf') q.parts.forEach((p, pi) => { if (answers[i] && answers[i][pi] === p.ans) correct++; });
+    else if (answers[i] === q.ans) correct++;
+  });
+  const pct = Math.round((correct / totalPoints()) * 100);
   $('scoreLine').innerHTML = `Kết quả: <span>${correct} / ${questions.length}</span> câu đúng &nbsp;·&nbsp; <span>${pct}%</span>`;
 
   const list = $('reviewList');
@@ -424,7 +493,7 @@ function finish() {
 
 function restart() {
   questions = shuffle(allQuestions);
-  answers = questions.map(() => null);
+  answers = questions.map(q => q.type === 'tf' ? q.parts.map(() => null) : null);
   checked = questions.map(() => false);
   current = 0;
   $('resultPanel').style.display = 'none';
@@ -452,19 +521,22 @@ ExamLoader.load().then(exam => {
   ExamLoader.fill(exam);
   allQuestions = exam.questions.map(x => {
     const sec = exam.sectionById[x.sec];
-    const sectionText = sec.instruction || sec.label;
-    return {
-      sectionText,
-      q: [x.q, x.hint].filter(Boolean).join(' — ') || sectionText,
-      opts: x.opts,
+    const item = {
+      type: x.type || 'mc',
+      sectionText: sec.instruction || sec.label,
+      q: 'Question ' + x.n + '.' + (x.q ? ' ' + x.q : ''),
+      opts: x.type === 'tf' ? [] : x.opts,
       ans: x.ans
     };
+    if (x.type === 'tf') item.parts = x.parts;
+    return item;
   });
   questions = shuffle(allQuestions);
-  answers = questions.map(() => null);
+  answers = questions.map(q => q.type === 'tf' ? q.parts.map(() => null) : null);
   checked = questions.map(() => false);
   render();
 }).catch(ExamLoader.fail);
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
