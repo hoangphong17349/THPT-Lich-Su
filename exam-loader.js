@@ -7,11 +7,6 @@
    chuẩn hoá dữ liệu trước khi giao cho trang giao diện dùng.
    Cách này chạy được cả khi mở file trực tiếp (file://) lẫn khi
    đưa lên GitHub Pages.
-
-   HỖ TRỢ DẠNG ĐÚNG/SAI (Phần II): câu có "type": "tf" với
-   "statements": [các ý a,b,c,d] và "ans": "TTFS" (T/Đ = Đúng, F/S = Sai).
-   Loader tự tách mỗi ý thành một câu con với 2 lựa chọn Đúng/Sai,
-   mọi trang giao diện chấm điểm bình thường, không cần sửa gì thêm.
    ============================================================ */
 (function (global) {
   'use strict';
@@ -180,52 +175,111 @@
         subtitle: (grade ? grade + ' \u00A0·\u00A0 ' : '') + total + ' câu hỏi' + (topics.length ? ' \u00A0·\u00A0 ' + joinList(topics.map(cap), ' & ') : ''),
         intro: 'Luyện tập ' + (topics.length ? joinList(topics.map(function (t) { return t.toLowerCase(); }), ' và ') + ' ' : '') +
                'với ' + total + ' câu hỏi được biên soạn kỹ lưỡng.',
-        sections: sectionsUsed,
-        sectionCount: sectionsUsed.length,
-        questions: questions,
-        total: total,
         minutes: minutes,
         randomCount: randomCount,
-        pickMax: pickMax
+        randomMinutes: Math.max(1, Math.round(minutes * randomCount / total)),
+        pickMax: pickMax,
+        total: total,
+        sectionCount: sectionsUsed.length,
+        sections: sections,
+        sectionById: sectionById,
+        questions: questions
       }
     };
   }
 
-  /* ---------- nạp file đề ---------- */
-  function load(file, onDone, onFail) {
-    var frame = document.createElement('iframe');
-    frame.style.display = 'none';
-    var done = false;
+  /* ---------- nạp đề ---------- */
+  function load() {
+    return new Promise(function (resolve, reject) {
+      var done = false, iframe = null, timer = null;
 
-    function finish(msg) {
-      if (done) return;
-      done = true;
-      frame.remove();
-      (msg && msg.type === 'exam-data' ? onDone : onFail)(msg);
-    }
+      function finish(fn, value) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        global.removeEventListener('message', onMessage);
+        if (iframe && iframe.parentNode) iframe.parentNode.removeChild(iframe);
+        fn(value);
+      }
 
-    global.addEventListener('message', function (ev) {
-      if (ev.data && (ev.data.type === 'exam-data' || ev.data.type === 'exam-error')) finish(ev.data);
+      function onMessage(ev) {
+        if (!iframe || ev.source !== iframe.contentWindow) return;
+        var d = ev.data;
+        if (!d || typeof d !== 'object') return;
+        if (d.type === 'exam-data') {
+          var r = normalize(d.exam);
+          if (r.errors.length) finish(reject, makeError(r.errors));
+          else finish(resolve, r.exam);
+        } else if (d.type === 'exam-error') {
+          finish(reject, makeError([String(d.message || 'File đề báo lỗi.')]));
+        }
+      }
+
+      global.addEventListener('message', onMessage);
+
+      iframe = document.createElement('iframe');
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.tabIndex = -1;
+      iframe.style.cssText = 'position:absolute;width:0;height:0;border:0;visibility:hidden';
+      iframe.addEventListener('load', function () {
+        try { iframe.contentWindow.postMessage({ type: 'exam-request' }, '*'); } catch (e) { /* bỏ qua */ }
+      });
+      // ?t=... để luôn lấy bản đề mới nhất, không bị trình duyệt giữ bản cũ
+      iframe.src = encodeURI(EXAM_FILE) + '?t=' + Date.now();
+
+      timer = setTimeout(function () {
+        finish(reject, makeError([
+          'Không nhận được dữ liệu từ file "' + EXAM_FILE + '".',
+          'Hãy kiểm tra file có nằm cùng thư mục với các trang khác không, rồi mở thẳng file đó lên để xem báo lỗi.'
+        ]));
+      }, TIMEOUT_MS);
+
+      document.body.appendChild(iframe);
     });
-
-    global.setTimeout(function () {
-      finish({ type: 'exam-error', message: 'Không nhận được dữ liệu từ file đề trong ' + (TIMEOUT_MS / 1000) + ' giây.' });
-    }, TIMEOUT_MS);
-
-    frame.src = file;
-    document.body.appendChild(frame);
   }
 
-  function fail(msg) { return makeError([msg && msg.message ? msg.message : 'Nạp đề thất bại.']); }
+  /* ---------- hiện lỗi toàn màn hình ---------- */
+  function fail(err) {
+    var messages = err && err.messages ? err.messages : [String((err && err.message) || err)];
+    var box = document.createElement('div');
+    box.style.cssText = 'position:fixed;inset:0;z-index:99999;overflow:auto;background:#0b0c0e;color:#f0ede6;' +
+      'display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,sans-serif;line-height:1.6';
+    var inner = document.createElement('div');
+    inner.style.cssText = 'max-width:560px;width:100%';
+    var h = document.createElement('h2');
+    h.textContent = '⚠️ Không tải được đề';
+    h.style.cssText = 'margin-bottom:12px;font-size:1.4rem';
+    var ul = document.createElement('ul');
+    ul.style.cssText = 'padding-left:20px;margin-bottom:16px;color:#f0b4ac';
+    messages.forEach(function (m) { var li = document.createElement('li'); li.textContent = m; ul.appendChild(li); });
+    var p = document.createElement('p');
+    p.textContent = 'Sửa file "' + EXAM_FILE + '" rồi tải lại trang.';
+    p.style.color = '#9b988f';
+    inner.appendChild(h); inner.appendChild(ul); inner.appendChild(p);
+    box.appendChild(inner);
+    document.body.appendChild(box);
+    if (global.console) console.error('[exam-loader]', messages.join(' | '));
+  }
 
-  function fill(target, text) {
-    var el = global.document.querySelector(target);
-    if (el) el.textContent = text || '';
+  /* ---------- điền số liệu vào các phần tử có data-fill="..." ---------- */
+  function fill(exam, root) {
+    var vals = {
+      subject: exam.subject, eyebrow: exam.eyebrow,
+      topicsLower: exam.topicsLower, topicsTitle: exam.topicsTitle, intro: exam.intro, subtitle: exam.subtitle,
+      total: exam.total, sections: exam.sectionCount, minutes: exam.minutes,
+      randomCount: exam.randomCount, randomMinutes: exam.randomMinutes, pickMax: exam.pickMax
+    };
+    var nodes = (root || document).querySelectorAll('[data-fill]');
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute('data-fill');
+      if (Object.prototype.hasOwnProperty.call(vals, key)) nodes[i].textContent = vals[key];
+    }
   }
 
   global.ExamLoader = {
-    normalize: normalize,
+    EXAM_FILE: EXAM_FILE,
     LETTERS: LETTERS,
+    normalize: normalize,
     load: load,
     fail: fail,
     fill: fill
