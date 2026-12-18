@@ -412,7 +412,7 @@
     <select id="chapterSelect" aria-label="Chọn chương Hóa học">
       <option value="1">1</option>
       <option value="2">2</option>
-      <option value="hki">Ôn tập HKI — Tổng hợp (riêng)</option>
+      <option value="3">3</option>
     </select>
   </div>
 
@@ -508,7 +508,7 @@
 <script>
   const chapterParams = new URLSearchParams(window.location.search);
   const requestedChapter = chapterParams.get('chuong');
-  const selectedChapter = requestedChapter === '1' || requestedChapter === '2' || requestedChapter === 'hki' ? requestedChapter : '1';
+  const selectedChapter = requestedChapter === '1' || requestedChapter === '2' || requestedChapter === '3' ? requestedChapter : '1';
   const chapterSelect = document.getElementById('chapterSelect');
   chapterSelect.value = selectedChapter;
   chapterSelect.addEventListener('change', function () {
@@ -520,6 +520,7 @@
   ExamLoader.load().then(ExamLoader.fill).catch(ExamLoader.fail);
 </script>
 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

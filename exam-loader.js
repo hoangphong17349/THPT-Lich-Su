@@ -12,7 +12,7 @@
   'use strict';
 
   var selectedChapter = new URLSearchParams(global.location.search).get('chuong');
-  var EXAM_FILE = selectedChapter === 'hki' ? 'de-on-tap-hki.html' :
+  var EXAM_FILE = selectedChapter === '3' ? '3.html' :
                   selectedChapter === '2' ? '2.html' : '1.html';
   var TIMEOUT_MS = 6000;
   var LETTERS = ['A', 'B', 'C', 'D'];

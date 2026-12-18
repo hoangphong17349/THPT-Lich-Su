@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File đề kiểm tra – Đề 3: Chiến tranh bảo vệ Tổ quốc và chiến tranh giải phóng dân tộc trong lịch sử Việt Nam (1945 – 1975)</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0b0c0e; --ink: #f0ede6; --muted: #8a8780; --line: #222327; --card: #13141a;
+      --gold: #c9a84c; --green: #3db87a; --red: #e0645a;
+    }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; padding: 2rem 1rem 4rem; }
+    main { max-width: 820px; margin: 0 auto; }
+    h1 { font-size: 1.8rem; margin-bottom: .3rem; }
+    .sub { color: var(--muted); margin-bottom: 1.5rem; }
+    .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.3rem; margin-bottom: 1.2rem; }
+    .box h2 { font-size: 1rem; color: var(--gold); margin-bottom: .5rem; }
+    .box ol { padding-left: 1.2rem; color: var(--muted); font-size: .92rem; }
+    .box li { margin-bottom: .25rem; }
+    code { background: #1d1f27; padding: 1px 6px; border-radius: 4px; font-size: .88em; color: var(--ink); }
+    #status { border-radius: 12px; padding: 1rem 1.3rem; margin-bottom: 1.5rem; font-weight: 600; }
+    #status.ok { background: rgba(61,184,122,.1); border: 1px solid rgba(61,184,122,.35); color: var(--green); }
+    #status.err { background: rgba(224,100,90,.1); border: 1px solid rgba(224,100,90,.4); color: var(--red); }
+    #status ul { margin: .5rem 0 0 1.2rem; font-weight: 400; font-size: .92rem; }
+    .sec-title { margin: 1.6rem 0 .6rem; padding: .3rem .8rem; border-left: 3px solid var(--gold); color: var(--gold); font-weight: 600; }
+    .q { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem; margin-bottom: .6rem; font-size: .93rem; }
+    .q .qt { margin-bottom: .4rem; }
+    .q .n { color: var(--gold); font-weight: 700; margin-right: .3rem; }
+    .q .o { color: var(--muted); padding-left: .6rem; }
+    .q .o.right { color: var(--green); font-weight: 600; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>📄 File đề kiểm tra</h1>
+  <p class="sub">Bộ câu hỏi riêng của Đề 3 – Chủ đề 3: Cách mạng tháng Tám 1945, kháng chiến chống thực dân Pháp (1945 – 1954), kháng chiến chống Mỹ, cứu nước (1954 – 1975), bảo vệ Tổ quốc từ sau tháng 4-1975. Các trang khác chỉ lo giao diện và tự đọc đề từ file này.</p>
+
+  <div class="box">
+    <h2>Cách thay đề</h2>
+    <ol>
+      <li>Mở file này bằng trình soạn thảo, sửa khối <code>const EXAM = { ... }</code> ngay bên dưới.</li>
+      <li>Mỗi câu hỏi nằm trên một dòng; <code>ans</code> là chữ cái của đáp án đúng ("A", "B", "C" hoặc "D").</li>
+      <li>Số thứ tự câu tự đánh theo vị trí, không cần gõ "Câu 1." vào nội dung.</li>
+      <li>Chỉ viết chữ thường, đừng chèn thẻ HTML hay ký tự &lt; &gt; vào nội dung.</li>
+      <li>Lưu file rồi mở lại trang này: ô bên dưới báo xanh là đề hợp lệ, báo đỏ sẽ chỉ rõ câu nào sai.</li>
+    </ol>
+  </div>
+
+  <div id="status"></div>
+  <div id="preview"></div>
+</main>
+
+<!-- ============================================================
+     KHỐI ĐỀ — CHỈ SỬA TRONG KHỐI NÀY
+     ============================================================ -->
+<script id="exam-data">
+const EXAM = {
+  "subject": "Lịch sử",
+  "grade": "Lớp 12 · Chủ đề 3 – Chiến tranh bảo vệ Tổ quốc và chiến tranh giải phóng dân tộc trong lịch sử Việt Nam (1945 – 1975)",
+  "topics": ["Cách mạng tháng Tám 1945", "Kháng chiến chống thực dân Pháp (1945 – 1954)", "Kháng chiến chống Mỹ, cứu nước (1954 – 1975)", "Bảo vệ Tổ quốc từ sau tháng 4-1975"],
+  "minutes": 45,
+  "randomCount": 10,
+  "pickMax": 56,
+  "sections": [
+    { "id": "I", "label": "Phần I – Trắc nghiệm nhiều phương án", "hint": "", "instruction": "I. Trắc nghiệm nhiều phương án" },
+    { "id": "II", "label": "Phần II – Đúng/Sai", "hint": "", "instruction": "II. Đúng/Sai" }
+  ],
+  "questions": [
+    {"sec": "I", "q": "Sự kiện nào sau đây trên thế giới là bối cảnh dẫn đến Cách mạng tháng Tám năm 1945 ở Việt Nam?", "opts": ["Quân Đồng minh tấn công Nhật Bản ở Đại Tây Dương.", "Nhật hoàng tuyên bố đầu hàng Đồng minh không điều kiện.", "Liên Xô tiêu diệt quân Quan Đông của Nhật Bản ở Tây Bắc Trung Quốc.", "Mỹ ném bom nhiệt hạch xuống thành phố Hi-rô-si-ma của Nhật Bản."], "ans": "B"},
+    {"sec": "I", "q": "Nội dung nào sau đây đúng về tình hình ở Việt Nam khi Nhật Bản đầu hàng quân Đồng minh?", "opts": ["Các địa phương đều đã thực hiện khởi nghĩa từng phần.", "Lực lượng vũ trang của Việt Minh đã áp đảo quân của Nhật.", "Quân Pháp mất tinh thần, Chính phủ Trần Trọng Kim trở nên bất lực.", "Quân Nhật rệu rã, chính phủ Trần Trọng Kim hoang mang, dao động."], "ans": "D"},
+    {"sec": "II", "type": "tf", "q": "Đọc đoạn tư liệu sau đây — chọn Đúng hoặc Sai cho từng ý: \"Ở Đông Dương ai sẽ tranh thủ được diễn biến tình hình mới sau sự đầu hàng của Nhật hoàng trước quân Đồng minh đây? Đảng Cộng sản Đông Dương là tổ chức duy nhất có chiến lược rành mạch và chiến thuật cụ thể. Nhờ vào mấy liên lạc vô tuyến mà Hồ Chí Minh và các đồng chí của ông đã biết tin quân Nhật đầu hàng. Do đó họ đã nắm lấy thời cơ,...\" (P. Bờ-rô-sô, Đ. Hê-mơ-ri, Đông Dương: một nền thuộc địa nhập nhằng, 1848 – 1954, NXB Thế giới, Hà Nội, 2022, tr. 516-519)", "statements": ["Đảng Cộng sản Đông Dương đã chuẩn bị đầy đủ cho Tổng khởi nghĩa.", "Đảng Cộng sản Đông Dương là tổ chức xã hội duy nhất dự đoán đúng thời cơ cách mạng.", "Đảng Cộng sản Đông Dương đã tranh thủ thời cơ thuận lợi để tiến hành lãnh đạo khởi nghĩa.", "Đảng Cộng sản Đông Dương đã có sự chuẩn bị về chiến lược và chiến thuật cách mạng."], "ans": "TFTT"},
+    {"sec": "II", "type": "tf", "q": "Đọc đoạn tư liệu sau đây — chọn Đúng hoặc Sai cho từng ý: \"Tình thế vô cùng khẩn cấp. Tất cả mọi việc đều phải nhằm vào ba nguyên tắc: a) Tập trung - tập trung lực lượng vào những việc chính. b) Thống nhất – thống nhất về mọi phương diện quân sự, chính trị, hành động và chỉ huy. c) Kịp thời – kịp thời hành động, không bỏ lỡ cơ hội.\" (Nghị quyết Hội nghị toàn quốc của Đảng Cộng sản Đông Dương, tháng 8-1945, trích trong: Văn kiện Đảng, Toàn tập, Tập 7, NXB Chính trị Quốc gia, Hà Nội, 2000, tr. 425)", "statements": ["Nội dung của nghị quyết yêu cầu cần kịp thời chớp thời cơ để tiến hành Tổng khởi nghĩa.", "Đảng Cộng sản Đông Dương và Chính phủ Việt Nam đã chuẩn bị đầy đủ cho Tổng khởi nghĩa.", "Thời cơ của Cách mạng tháng Tám và cuộc kháng chiến chống Pháp sắp xuất hiện.", "Nghị quyết nhấn mạnh: sự lãnh đạo của Đảng cần tập trung, thống nhất, kịp thời."], "ans": "TFFT"},
+    {"sec": "I", "q": "Tổng khởi nghĩa giành chính quyền trên cả nước trong Cách mạng tháng Tám năm 1945 chủ yếu diễn ra trong khoảng thời gian nào sau đây?", "opts": ["Từ ngày 17-8 đến ngày 26-8-1945.", "Từ ngày 14-8 đến ngày 22-8-1945.", "Từ ngày 12-8 đến ngày 28-8-1945.", "Từ ngày 14-8 đến ngày 28-8-1945."], "ans": "D"},
+    {"sec": "II", "type": "tf", "q": "Đọc đoạn tư liệu sau đây — chọn Đúng hoặc Sai cho từng ý: \"Pháp chạy, Nhật hàng, vua Bảo Đại thoái vị. Dân ta đã đánh đổ các xiềng xích thực dân gần 100 năm nay để gây nên nước Việt Nam độc lập. Dân ta lại đánh đổ chế độ quân chủ mấy mươi thế kỉ mà lập nên chế độ dân chủ cộng hoà.\" (Hồ Chí Minh, Tuyên ngôn Độc lập (năm 1945), trích trong: Hồ Chí Minh, Toàn tập, Tập 4, NXB Chính trị Quốc gia, Hà Nội, 2011, tr. 3)", "statements": ["Đoạn tư liệu cho thấy sự suy yếu, lạc hậu của chế độ thực dân và phong kiến ở Việt Nam.", "Đoạn tư liệu phản ánh đóng góp của Cách mạng tháng Tám năm 1945 đối với thế giới.", "Đoạn tư liệu cho thấy nhân dân Việt Nam đã đánh đổ chế độ thực dân và quân chủ.", "Đoạn tư liệu phản ánh những kết quả to lớn của cuộc Cách mạng tháng Tám năm 1945."], "ans": "TFTT"},
+    {"sec": "I", "q": "Một trong những bài học kinh nghiệm quan trọng của Cách mạng tháng Tám năm 1945 còn nguyên vẹn giá trị đến ngày nay là", "opts": ["tranh thủ sự ủng hộ về chính trị, giúp đỡ về kinh tế của các nước trong phe xã hội chủ nghĩa.", "phát huy nội lực trong nước, đồng thời tận dụng những điều kiện thuận lợi từ bên ngoài.", "xây dựng nhà nước pháp quyền của nhân dân, do nhân dân, vì nhân dân.", "chú trọng và tranh thủ sự ủng hộ rộng rãi của dư luận thế giới."], "ans": "B"},
+    {"sec": "I", "q": "Một trong những bối cảnh lịch sử của cuộc kháng chiến chống thực dân Pháp là", "opts": ["quan hệ giữa hệ thống tư bản chủ nghĩa và xã hội chủ nghĩa ngày càng hoà dịu và chuyển sang hợp tác.", "phong trào giải phóng dân tộc ở các nước thuộc địa, phụ thuộc phát triển mạnh mẽ.", "trên thế giới, Trật tự thế giới hai cực I-an-ta nhanh chóng xói mòn.", "nước Pháp ngày càng củng cố thành công địa vị cường quốc toàn cầu."], "ans": "B"},
+    {"sec": "I", "q": "Những yếu tố nào sau đây có tác động to lớn đến tình hình Việt Nam trong kháng chiến chống Pháp?", "opts": ["Sự thiết lập của trật tự thế giới đa cực, sự chi phối của Mỹ.", "Sự tồn tại của Trật tự thế giới hai cực I-an-ta, Chiến tranh lạnh.", "Tình trạng chạy đua vũ trang giữa các nước, trật tự đơn cực.", "Sự thiết lập Trật tự Vốc-xai - Oa-sinh-tơn, Chiến tranh lạnh."], "ans": "B"},
+    {"sec": "II", "type": "tf", "q": "Đọc đoạn tư liệu sau đây — chọn Đúng hoặc Sai cho từng ý: \"Bất kì đàn ông, đàn bà, bất kì người già, người trẻ, không chia tôn giáo, đảng phái, dân tộc. Hễ là người Việt Nam thì phải đứng lên đánh thực dân Pháp để cứu Tổ quốc... Ai cũng phải ra sức chống thực dân Pháp cứu nước.\" (Hồ Chí Minh, Lời kêu gọi toàn quốc kháng chiến (ngày 19-12-1946), trích trong: Hồ Chí Minh, Toàn tập, Tập 4, NXB Chính trị Quốc gia Sự thật, Hà Nội, 2011, tr. 534)", "statements": ["Đoạn tư liệu thể hiện cuộc kháng chiến chống thực dân Pháp là cuộc chiến tranh toàn dân.", "Đoạn tư liệu thể hiện cuộc kháng chiến chống thực dân Pháp là cuộc chiến tranh toàn diện.", "Đoạn tư liệu thể hiện cuộc kháng chiến chống thực dân Pháp là cuộc chiến tranh trường kì.", "Đoạn tư liệu thể hiện cuộc kháng chiến chống thực dân Pháp là cuộc chiến tranh tự lực cánh sinh."], "ans": "TFFF"},
+    {"sec": "I", "q": "Đường lối kháng chiến của cuộc kháng chiến toàn quốc chống thực dân Pháp là", "opts": ["tranh thủ sự ủng hộ của nhân loại tiến bộ.", "trường kì kháng chiến nhất định thắng lợi.", "tự lực, toàn dân, toàn diện, lâu dài, từng bước tranh thủ sự ủng hộ của cộng đồng quốc tế.", "toàn dân, toàn diện, trường kì, tự lực cánh sinh và tranh thủ sự ủng hộ của quốc tế."], "ans": "D"},
+    {"sec": "I", "q": "Chiến dịch Việt Bắc thu - đông năm 1947 thắng lợi đã", "opts": ["xoay đổi toàn bộ cục diện của cuộc kháng chiến chống Pháp.", "tiêu diệt toàn bộ lực lượng quân Pháp tấn công lên Việt Bắc.", "đẩy quân Pháp ở Đông Dương vào thế bị động trên những chiến trường chính.", "làm phá sản hoàn toàn kế hoạch \"đánh nhanh, thắng nhanh\" của thực dân Pháp."], "ans": "C"},
+    {"sec": "I", "q": "Chiến dịch nào sau đây được mở nhằm khai thông biên giới Việt – Trung", "opts": ["Chiến dịch Việt Bắc thu - đông năm 1947.", "Chiến dịch Điện Biên Phủ năm 1954.", "Chiến dịch Biên giới thu - đông năm 1950.", "Chiến dịch Hoàng Hoa Thám năm 1951."], "ans": "C"},
+    {"sec": "I", "q": "Đại hội đại biểu toàn quốc lần thứ 11 của Đảng Cộng sản Đông Dương năm 1951 đã quyết định", "opts": ["đưa Đảng ra hoạt động công khai với tên gọi Đảng Lao động Việt Nam.", "đưa Đảng ra hoạt động công khai với tên gọi Đảng Cộng sản Việt Nam.", "mở cuộc Tiến công chiến lược Đông - Xuân 1952-1953.", "thành lập Liên minh nhân dân Việt – Xiêm – Lào."], "ans": "A"},
+    {"sec": "I", "q": "Sự kiện nào sau đây gắn liền với việc xây dựng khối đoàn kết dân tộc trong kháng chiến chống Pháp?", "opts": ["Mặt trận Việt Minh và Hội Liên Việt thống nhất thành Mặt trận Liên Việt.", "Mặt trận Liên Việt và Mặt trận Việt Minh hợp nhất thành Hội Liên Việt.", "Hội Liên Việt và Mặt trận Việt Minh thống nhất thành Mặt trận Việt Minh.", "Hội Liên Việt và Mặt trận Liên Việt thống nhất thành Mặt trận Việt Minh."], "ans": "A"},
+    {"sec": "I", "q": "Sự kiện nào sau đây trong kháng chiến chống Pháp cho thấy mối quan hệ đoàn kết chiến đấu của Việt Nam - Lào - Cam-pu-chia được củng cố và tăng cường?", "opts": ["Liên minh kinh tế - văn hoá Việt – Lào – Cam-pu-chia ra đời.", "Liên minh ngoại giao Việt – Lào – Cam-pu-chia ra đời.", "Liên minh nhân dân Việt - Xiêm - Lào được thành lập.", "Liên minh nhân dân Việt - Miên - Lào được thành lập."], "ans": "D"},
+    {"sec": "I", "q": "Một trong những bước phát triển mới về văn hoá trong cuộc kháng chiến chống thực dân Pháp những năm 1951-1953 là", "opts": ["tiếp tục triển khai thực hiện cuộc Cải cách giáo dục lần thứ hai.", "tiếp tục triển khai thực hiện cuộc Cải cách giáo dục lần thứ nhất.", "thành lập Hội Truyền bá chữ Quốc ngữ.", "hoàn thành xoá mù chữ trên cả nước."], "ans": "B"},
+    {"sec": "II", "type": "tf", "q": "Cho dữ liệu thống kê sau đây về viện trợ quân sự của Mỹ đối với Pháp — chọn Đúng hoặc Sai cho từng ý: \"Viện trợ của Mỹ cho Pháp trong hai năm 1953, 1954 tăng đột biến: năm 1953 gấp ba lần năm 1952, năm 1954 tăng gấp đôi năm 1953, giá trị chương trình viện trợ quân sự Mỹ trong tổng ngân sách của Pháp chi cho cuộc chiến tranh ở Đông Dương tăng từ 43% (1953) lên 78% (1954) với khoảng 2 tỉ đô la. Có 37 phi công Mỹ đã tham gia lực lượng viễn chinh của Pháp trong chiến dịch Điện Biên Phủ\".", "statements": ["Mỹ chịu trách nhiệm chính cho những tội ác mà quân Pháp gây ra trong chiến tranh ở Việt Nam.", "Đến năm 1954, Mỹ đã gánh chịu phần lớn chi phí chiến tranh của Pháp ở Đông Dương.", "Từ năm 1953, viện trợ của Mỹ cho Pháp tăng đột biến do lo ngại quân Pháp ở miền Nam Việt Nam bị tiêu diệt.", "Từ năm 1954, quân đội Mỹ hất cẳng quân đội Pháp, trực tiếp tiến hành chiến tranh xâm lược ở Đông Dương."], "ans": "FTFF"},
+    {"sec": "II", "type": "tf", "q": "Đọc đoạn tư liệu sau đây — chọn Đúng hoặc Sai cho từng ý: \"Tôi đã hiểu vì sao mọi người đều lựa chọn phương án đánh nhanh,... Lý do chính là e thời gian chuẩn bị kéo dài, địch sẽ tăng thêm quân, tập đoàn cứ điểm ngày càng mạnh, sẽ làm ta mất cơ hội tiêu diệt địch! Nhiều người cho rằng sự xuất hiện lần đầu của lựu pháo và cao xạ sẽ làm quân địch choáng váng. Nhưng chúng ta chỉ có vài ngàn viên đạn! Đặc biệt, mọi người đều tin vào khí thế của bộ đội khi xuất quân, tin vào sức mạnh tinh thần. Nhưng sức mạnh tinh thần cũng có những giới hạn.\" (Võ Nguyên Giáp, Điện Biên Phủ – Điểm hẹn lịch sử, NXB Quân đội nhân dân, Hà Nội, 2001, tr. 102)", "statements": ["Phương án \"đánh nhanh, thắng nhanh\" được nhiều người ủng hộ và tin tưởng sẽ thắng lợi.", "Đa số mọi người cho rằng lựu pháo và cao xạ sẽ khiến cho quân Pháp bị bất ngờ.", "Phương án \"đánh nhanh, thắng nhanh\" đã bị một số người phản đối.", "Một số người muốn chuyển sang phương án \"đánh chắc, tiến chắc\"."], "ans": "TTFT"},
+    {"sec": "II", "type": "tf", "q": "Đọc đoạn tư liệu sau đây — chọn Đúng hoặc Sai cho từng ý: \"Để bảo đảm nguyên tắc cao nhất là 'đánh chắc thắng', cần chuyển phương châm tiêu diệt địch từ 'đánh nhanh thắng nhanh' sang 'đánh chắc tiến chắc'. Nay quyết định hoãn cuộc tiến công. Ra lệnh cho bộ đội trên toàn tuyến lui về địa điểm tập kết, và kéo pháo ra. Công tác chính trị bảo đảm triệt để chấp hành mệnh lệnh lui quân như mệnh lệnh chiến đấu. Hậu cần chuyển sang chuẩn bị theo phương châm mới.\" (Võ Nguyên Giáp, Điện Biên Phủ – Điểm hẹn lịch sử, NXB Quân đội nhân dân, Hà Nội, 2001, tr. 107-108)", "statements": ["Sĩ quan chính trị cần bảo đảm triệt để chấp hành mệnh lệnh rút lui như mệnh lệnh quân sự.", "Cần chuyển từ \"đánh nhanh, thắng nhanh\" sang \"đánh chắc, tiến chắc\" để bảo đảm đánh chắc thắng.", "Theo phương châm mới, cần kéo pháo ra khỏi trận địa để bố trí lại lực lượng, bảo đảm thành công của chiến dịch.", "Cần lui toàn bộ quân đội về hậu phương, thay đổi lực lượng để phục vụ phương châm mới của chiến dịch."], "ans": "TTTF"},
+    {"sec": "I", "q": "Những chiến dịch lớn trong cuộc kháng chiến chống thực dân Pháp từ năm 1947 đến năm 1954 lần lượt là", "opts": ["chiến dịch Việt Bắc, chiến dịch Hạ Lào, chiến dịch Điện Biên Phủ.", "chiến dịch Việt Bắc, chiến dịch Biên giới, chiến dịch Điện Biên Phủ.", "chiến dịch Biên giới, chiến dịch Đường 9, chiến dịch Điện Biên Phủ.", "chiến dịch Việt Bắc, chiến dịch Tây Nguyên, chiến dịch Điện Biên Phủ."], "ans": "B"},
+    {"sec": "I", "q": "Một trong những lí do khiến thực dân Pháp có thể duy trì và kéo dài cuộc chiến tranh xâm lược Việt Nam là", "opts": ["nhận được sự viện trợ của các nước Đông Âu và các thuộc địa của Pháp.", "có sự ủng hộ rộng rãi của mọi tầng lớp nhân dân Pháp.", "nhận được sự ủng hộ và viện trợ của Mỹ.", "sự rút lui của quân đội Đồng minh."], "ans": "C"},
+    {"sec": "I", "q": "Một trong những nguyên nhân thắng lợi của cuộc kháng chiến chống thực dân Pháp là", "opts": ["vai trò to lớn của hậu phương miền Bắc.", "sự giúp đỡ, ủng hộ to lớn của nhân dân các nước Đông Nam Á.", "sự đoàn kết chiến đấu của liên minh nhân dân ba nước Đông Dương.", "sự kết hợp cách mạng xã hội chủ nghĩa và cách mạng giai cấp dân tộc."], "ans": "C"},
+    {"sec": "I", "q": "Cuộc kháng chiến chống thực dân Pháp thắng lợi đã góp phần", "opts": ["làm tan rã hệ thống thuộc địa của chủ nghĩa thực dân cũ.", "làm tan rã hệ thống thuộc địa của chủ nghĩa thực dân mới.", "đưa chủ nghĩa xã hội trở thành hệ thống trên thế giới.", "đưa đến sự sụp đổ của Trật tự thế giới hai cực I-an-ta."], "ans": "A"},
+    {"sec": "I", "q": "Nội dung nào sau đây là ý nghĩa lịch sử của cuộc kháng chiến chống thực dân Pháp?", "opts": ["Cổ vũ công cuộc xây dựng chủ nghĩa xã hội ở châu Phi.", "Cổ vũ mạnh mẽ phong trào giải phóng dân tộc trên thế giới.", "Giáng đòn nặng nề vào sự phát triển của chủ nghĩa tư bản.", "Đưa đến sự ra đời của hàng loạt các nước xã hội chủ nghĩa."], "ans": "B"},
+    {"sec": "II", "type": "tf", "q": "Đọc đoạn tư liệu sau đây — chọn Đúng hoặc Sai cho từng ý: \"Lần đầu tiên trong lịch sử, một nước thuộc địa nhỏ yếu đã đánh thắng một nước thực dân hùng mạnh. Đó là một thắng lợi vẻ vang của nhân dân Việt Nam, đồng thời cũng là một thắng lợi vẻ vang của các lực lượng hoà bình, dân chủ và xã hội chủ nghĩa trên thế giới\". (Hồ Chí Minh, Ba mươi năm hoạt động của Đảng, trích trong: Hồ Chí Minh, Toàn tập, Tập 12, NXB Chính trị Quốc gia, Hà Nội, 2011, tr. 410)", "statements": ["Thắng lợi của cuộc kháng chiến chống thực dân Pháp của nhân dân Việt Nam có ý nghĩa to lớn.", "Lần đầu tiên trong lịch sử, một nước thuộc địa đã tiêu diệt toàn bộ quân đội thực dân.", "Thắng lợi của cuộc kháng chiến chống thực dân Pháp của nhân dân Việt Nam cho thấy sức mạnh của một nước thuộc địa.", "Thắng lợi của nhân dân Việt Nam trong cuộc kháng chiến chống thực dân Pháp chính thức đánh đổ chủ nghĩa thực dân trên thế giới."], "ans": "TFTF"},
+    {"sec": "I", "q": "Phương châm nào sau đây của cuộc kháng chiến chống thực dân Pháp có thể tiếp tục vận dụng hiệu quả trong công cuộc xây dựng đất nước hiện nay?", "opts": ["Vừa kháng chiến, vừa kiến quốc.", "Tránh chỗ mạnh, đánh chỗ yếu.", "Đánh chắc, tiến chắc về quân sự.", "Tự lực cánh sinh và tranh thủ sự ủng hộ của quốc tế."], "ans": "D"},
+    {"sec": "I", "q": "Cuộc kháng chiến chống Mỹ, cứu nước diễn ra trong bối cảnh nào sau đây?", "opts": ["Hoà hoãn Đông – Tây trở thành xu thế chủ đạo trong quan hệ quốc tế.", "Trật tự thế giới hai cực I-an-ta từng bước xói mòn về kinh tế.", "Các cuộc chiến tranh cục bộ trên thế giới đã chấm dứt.", "Cục diện đối đầu Đông – Tây diễn ra căng thẳng."], "ans": "D"},
+    {"sec": "II", "type": "tf", "q": "Cho bảng dữ kiện sau đây về một số thành tựu của miền Bắc trong khôi phục kinh tế, hàn gắn vết thương chiến tranh (1954 - 1957) — chọn Đúng hoặc Sai cho từng ý: — Nông nghiệp: Năm 1956, miền Bắc sản xuất được 4 triệu tấn thóc, bình quân đầu người đạt 304 kg, cao gấp nhiều lần so với trước Chiến tranh thế giới thứ hai. Nạn đói cơ bản được giải quyết. — Công nghiệp: Khôi phục và mở rộng sản xuất tại Nhà máy Dệt Nam Định, Nhà máy Xi măng Hải Phòng, các mỏ than ở Quảng Ninh...; xây dựng các nhà máy cơ khí, diêm (Hà Nội). — Thủ công nghiệp và thương nghiệp: Các mặt hàng tiêu dùng, vật liệu xây dựng, nông cụ... được chú trọng sản xuất, hệ thống mậu dịch và hợp tác xã mua bán mở rộng. — Giao thông vận tải: Khôi phục được gần 700 km đường sắt, sửa chữa và làm mới hàng nghìn ki-lô-mét đường bộ; xây dựng và mở rộng nhiều bến cảng ở Hải Phòng, Quảng Ninh,... đường hàng không dân dụng quốc tế được khai thông.", "statements": ["Miền Bắc đạt nhiều thành tựu trong khôi phục kinh tế, hàn gắn vết thương chiến tranh (1954-1957).", "Lĩnh vực kinh tế của miền Bắc có những biến đổi mạnh mẽ trong giai đoạn 1954-1957.", "Trong giai đoạn 1954 - 1957, miền Bắc đã hoàn thành công cuộc xây dựng chủ nghĩa xã hội.", "Miền Bắc đã hoàn thành công nghiệp hoá và xây dựng chủ nghĩa xã hội trong giai đoạn 1954-1957."], "ans": "TTFF"},
+    {"sec": "I", "q": "Trong giai đoạn 1954 - 1958, nhân dân miền Nam thực hiện cuộc đấu tranh nào sau đây?", "opts": ["Chống khủng bố, đàn áp, đòi độc lập dân tộc.", "Đòi Mỹ và Pháp thực hiện Hiệp định Pa-ri.", "Chống chế độ Mỹ - Diệm, giữ gìn và phát triển lực lượng cách mạng.", "Chống Ngô Đình Diệm, phát triển lực lượng cách mạng trên quy mô lớn."], "ans": "C"},
+    {"sec": "I", "q": "Từ thắng lợi của phong trào Đồng khởi đã đưa đến sự ra đời của", "opts": ["Quân Giải phóng nhân dân miền Nam Việt Nam.", "Mặt trận Dân tộc giải phóng miền Nam Việt Nam.", "Chính phủ Lâm thời Cộng hoà Việt Nam.", "Chính phủ Liên hiệp miền Nam Việt Nam."], "ans": "B"},
+    {"sec": "I", "q": "Chiến lược Chiến tranh đặc biệt của Mỹ (1961), tổ chức nào sau đây đã ra đời ở miền Nam Việt Nam?", "opts": ["Quân đội Nhân dân giải phóng miền Nam.", "Quân đội Giải phóng Việt Nam.", "Giải phóng quân miền Nam.", "Quân Giải phóng miền Nam Việt Nam."], "ans": "D"},
+    {"sec": "I", "q": "Nội dung nào sau đây không phải là kết quả và thắng lợi của quân dân miền Nam trong chiến đấu chống chiến lược Chiến tranh đặc biệt của Mỹ?", "opts": ["Chiến thắng Ấp Bắc, Bình Giã, Ba Gia, Đồng Xoài.", "Hệ thống ấp chiến lược của Mỹ ở đô thị bị phá huỷ.", "Phong trào đấu tranh chính trị ở các đô thị phát triển mạnh.", "Phong trào phá ấp chiến lược diễn ra mạnh mẽ, quyết liệt."], "ans": "B"},
+    {"sec": "I", "q": "Từ năm 1954 đến năm 1967, quân dân miền Nam chủ yếu tiến hành kháng chiến chống Mỹ trên hai mặt trận nào sau đây?", "opts": ["Quân sự, địch vận.", "Chính trị, văn hoá.", "Quân sự, ngoại giao.", "Chính trị, quân sự."], "ans": "D"},
+    {"sec": "I", "q": "Chiến lược Chiến tranh cục bộ của Mỹ được tiến hành", "opts": ["chủ yếu bằng quân đội Mỹ, kết hợp với quân đội các nước thuộc lực lượng Đồng minh.", "chủ yếu bằng quân đội Mỹ, kết hợp với quân đồng minh của Mỹ và quân đội Sài Gòn.", "nhằm thay thế chiến lược Việt Nam hoá chiến tranh.", "sau khi Mỹ thất bại trong chiến tranh phá hoại miền Bắc."], "ans": "B"},
+    {"sec": "I", "q": "Chiến lược Việt Nam hoá chiến tranh của Mỹ được tiến hành", "opts": ["chủ yếu bằng lực lượng quân đội Sài Gòn và quân đội Mỹ.", "chủ yếu bằng lực lượng quân đội Sài Gòn và quân đội đồng minh của Mỹ.", "chủ yếu bằng lực lượng quân đội Sài Gòn, do chính quyền Mỹ trực tiếp chỉ huy.", "chủ yếu bằng lực lượng quân đội Sài Gòn, có sự phối hợp với lực lượng của Mỹ."], "ans": "D"},
+    {"sec": "I", "q": "So sánh lực lượng ở miền Nam thay đổi lớn theo hướng có lợi cho cách mạng Việt Nam từ sau sự kiện nào sau đây?", "opts": ["Chiến dịch Đường 9 - Khe Sanh (1969).", "Chiến dịch Phước Bình - Bù Đốp (1969).", "Đàm phán bốn bên tại Hội nghị Pa-ri (1969).", "Hiệp định Pa-ri được kí kết (1973)."], "ans": "D"},
+    {"sec": "II", "type": "tf", "q": "Cho bảng dữ kiện sau đây về kết quả của miền Bắc trong chống chiến tranh phá hoại của Mỹ và chi viện cho chiến trường từ năm 1964 đến năm 1975 — chọn Đúng hoặc Sai cho từng ý: — Chi viện cán bộ, bộ đội, thanh niên xung phong cho chiến trường: 1965 – 1968 hơn 30 vạn người; năm 1972 hơn 22 vạn bộ đội; 1973 – 1974 gần 22 vạn người; hai tháng đầu năm 1975 hơn 57 vạn bộ đội. — Bắn rơi máy bay Mỹ trong hai cuộc chiến tranh phá hoại: 1964 – 1968 (lần 1) 3 243 chiếc; 1972 – 1973 (lần 2) 735 chiếc. — Bắn cháy, bắn chìm tàu chiến, tàu biệt kích Mỹ trong hai cuộc chiến tranh phá hoại: 1964 – 1968 là 143 chiếc; 1972 - 1973 là 125 chiếc.", "statements": ["Bảng dữ kiện cho thấy miền Bắc trở thành hậu phương của miền Nam, Lào và Cam-pu-chia.", "Bảng dữ kiện cho thấy miền Bắc đạt được những thành tựu to lớn trong xây dựng chủ nghĩa xã hội.", "Bảng dữ kiện cho thấy miền Bắc đã chi viện đầy đủ và đóng vai trò quyết định trực tiếp đối với mọi thắng lợi trên chiến trường miền Nam.", "Bảng dữ kiện cho thấy miền Bắc chi viện to lớn cho chiến trường, đồng thời đạt được nhiều kết quả trong chống chiến tranh phá hoại của Mỹ."], "ans": "TFFT"},
+    {"sec": "I", "q": "Nội dung nào sau đây không phải là thành tựu của miền Bắc giai đoạn 1973-1975", "opts": ["Khôi phục các cơ sở kinh tế, hệ thống thuỷ nông, giao thông vận tải.", "Chiến đấu chống chiến tranh phá hoại lần thứ hai của không quân Mỹ.", "Sản xuất nông nghiệp, công nghiệp có một số ngành vượt mức năm 1971.", "Tăng cường chi viện cho chiến trường miền Nam, Lào, Cam-pu-chia."], "ans": "B"},
+    {"sec": "I", "q": "Cuộc Tổng tiến công và nổi dậy Xuân 1975 trải qua 3 chiến dịch lớn là", "opts": ["Tây Nguyên, Huế - Đà Nẵng, Hồ Chí Minh.", "Huế, Tây Nguyên – Đà Nẵng, Hồ Chí Minh.", "Huế – Tây Nguyên, Đà Nẵng, Hồ Chí Minh.", "Đà Nẵng, Tây Nguyên, Hồ Chí Minh."], "ans": "A"},
+    {"sec": "I", "q": "Một trong những nét nổi bật về đường lối của Đảng Lao động Việt Nam trong cuộc kháng chiến chống Mỹ, cứu nước là", "opts": ["tiến hành đồng thời cách mạng xã hội chủ nghĩa và cách mạng dân tộc dân chủ nhân dân.", "thực hiện cách mạng dân tộc dân chủ nhân dân ở miền Bắc và cách mạng giải phóng dân tộc ở miền Nam.", "thực hiện cách mạng xã hội chủ nghĩa ở miền Nam.", "tiến hành cách mạng chủ nghĩa xã hội và dân tộc chủ nghĩa."], "ans": "A"},
+    {"sec": "I", "q": "Trong kháng chiến chống Mỹ, cứu nước, hậu phương miền Bắc đã có vai trò nào sau đây?", "opts": ["Tiền tuyến lớn, hậu phương lớn.", "Chi viện lập tức và đầy đủ mọi yêu cầu của miền Nam.", "Đáp ứng kịp thời các yêu cầu của cuộc chiến đấu ở hai miền.", "Trực tiếp sản xuất và bảo đảm mọi nhu cầu vũ khí cho chiến trường."], "ans": "C"},
+    {"sec": "I", "q": "Cuộc kháng chiến chống Mỹ, cứu nước của nhân dân Việt Nam giành thắng lợi gắn liền với", "opts": ["tinh thần chiến đấu của nhân dân Đông Nam Á.", "sự ủng hộ, giúp đỡ to lớn của Trung Quốc, Liên Xô.", "sự ủng hộ, giúp đỡ to lớn của nhân dân các nước Đông Nam Á.", "sự phối hợp chiến đấu của quân đội các nước Đông Nam Á."], "ans": "B"},
+    {"sec": "I", "q": "Nghệ thuật quân sự nổi bật và xuyên suốt trong cuộc kháng chiến chống Mỹ, cứu nước là", "opts": ["thực hiện vừa đánh, vừa đàm.", "tiến hành chiến tranh nhân dân.", "kết hợp quân sự với ngoại giao.", "chủ trương lấy ít địch nhiều."], "ans": "B"},
+    {"sec": "I", "q": "Bài học kinh nghiệm nào sau đây từ cuộc kháng chiến chống Mỹ, cứu nước có thể tiếp tục vận dụng hiệu quả trong công cuộc xây dựng đất nước hiện nay?", "opts": ["Kết hợp đấu tranh chính trị với binh vận, địch vận.", "Kết hợp sức mạnh dân tộc với sức mạnh thời đại.", "Kết hợp vừa đánh vừa đàm, vừa đàm vừa đánh.", "Kết hợp mặt trận chính diện và sau lưng địch."], "ans": "B"},
+    {"sec": "I", "q": "Cuộc chiến tranh bảo vệ Tổ quốc từ sau tháng 4-1975 diễn ra trong bối cảnh nào sau đây?", "opts": ["Chiến tranh lạnh ở giai đoạn đỉnh cao, quan hệ Mỹ - Trung căng thẳng.", "Xu thế đa cực đã xác lập, quan hệ Mỹ – Xô - Trung trở lại bình thường.", "Chiến tranh lạnh kết thúc, quan hệ giữa các nước lớn có nhiều biến động và ngày càng phức tạp.", "Xu thế hoà hoãn Đông – Tây tiếp tục diễn ra, quan hệ giữa các nước lớn có nhiều yếu tố phức tạp."], "ans": "D"},
+    {"sec": "I", "q": "Nội dung nào sau đây không phản ánh đúng về cuộc chiến tranh bảo vệ biên giới phía Bắc (1979-1989)?", "opts": ["Nhiều trận chiến đã diễn ra quyết liệt ở Cao Bằng, Lạng Sơn, Lào Cai,...", "Toàn bộ lực lượng quân đội chính quy được huy động lên biên giới.", "Dư luận trong nước phản đối mạnh mẽ hành động xâm lược của Trung Quốc.", "Quân dân sáu tỉnh biên giới phía Bắc đã đứng lên chiến đấu."], "ans": "B"},
+    {"sec": "II", "type": "tf", "q": "Cho đoạn thông tin thống kê sau đây — chọn Đúng hoặc Sai cho từng ý: Trong cuộc tấn công của quân đội Trung Quốc vào các tỉnh phía Bắc Việt Nam năm 1979, các thị xã Cao Bằng, Lạng Sơn, Cam Đường, Lào Cai gần như bị huỷ diệt hoàn toàn. Tổng cộng có 320 xã, 735 trường học, 41 nông trường, 81 xí nghiệp, hầm mỏ và 38 lâm trường bị tàn phá; 400 nghìn gia súc bị giết, bị cướp. Khoảng 50% trong tổng số 3,5 triệu người ở 6 tỉnh biên giới bị mất nhà cửa, tài sản và phương tiện sinh sống.", "statements": ["Quân đội Trung Quốc đã phá huỷ toàn bộ công trình kinh tế, văn hoá ở miền Bắc Việt Nam.", "Quân đội Trung Quốc đã gây ra tình trạng hỗn loạn quy mô lớn trên toàn bộ miền Bắc Việt Nam.", "Nhiều đô thị ở các tỉnh biên giới phía bắc Việt Nam gần như bị huỷ diệt hoàn toàn trong cuộc tấn công của quân đội Trung Quốc.", "Quân đội Trung Quốc đã gây ra những thiệt hại nặng nề đối với các tỉnh biên giới phía bắc Việt Nam."], "ans": "FFTT"},
+    {"sec": "I", "q": "Nội dung nào sau đây là ý nghĩa lịch sử của cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4-1975 đến nay?", "opts": ["Tạo điều kiện thuận lợi mở đầu công cuộc xây dựng chủ nghĩa xã hội ở Đông Nam Á.", "Bảo vệ vững chắc độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ quốc gia.", "Góp phần bảo vệ hoà bình của tổ chức ASEAN và Cộng đồng ASEAN.", "Thể hiện tinh thần đoàn kết chiến đấu của các nước Đông Dương."], "ans": "B"},
+    {"sec": "I", "q": "Với thắng lợi của cuộc đấu tranh bảo vệ Tổ quốc ở biên giới Tây Nam, Việt Nam cũng đã", "opts": ["thể hiện tinh thần đoàn kết với tổ chức ASEAN.", "thể hiện tinh thần đoàn kết trong sáng với Trung Quốc.", "làm tròn nghĩa vụ quốc tế đối với nhân dân Lào và Cam-pu-chia.", "làm tròn nghĩa vụ quốc tế đối với nhân dân Cam-pu-chia."], "ans": "D"},
+    {"sec": "I", "q": "Việc khơi dậy và phát huy tinh thần yêu nước sẽ góp phần", "opts": ["tạo nên động lực to lớn đối với sự nghiệp xây dựng và bảo vệ đất nước hiện nay.", "tạo ra mục tiêu về chính trị, xã hội của các tổ chức, đoàn thể trong xã hội hiện tại.", "đưa đến sự hình thành nhiều tổ chức mặt trận dân tộc có phạm vi rộng rãi.", "đưa đến sự phát triển nhanh chóng về sức mạnh giai cấp và thời đại."], "ans": "A"},
+    {"sec": "I", "q": "Một số bài học kinh nghiệm trong các cuộc kháng chiến bảo vệ Tổ quốc từ năm 1945 đến nay là", "opts": ["phát huy sức mạnh của công nhân; đoàn kết với giai cấp khác.", "phát huy tinh thần yêu nước; củng cố, tăng cường khối đoàn kết dân tộc.", "phát huy sức mạnh của các đảng phái; tăng cường vai trò của các đoàn thể.", "đoàn kết với các nước xã hội chủ nghĩa; củng cố phe xã hội chủ nghĩa."], "ans": "B"},
+    {"sec": "I", "q": "Trong các cuộc kháng chiến bảo vệ Tổ quốc từ năm 1945 đến nay, khối đại đoàn kết dân tộc đóng vai trò", "opts": ["là động lực phấn đấu của mỗi cá nhân.", "là mục tiêu chiến lược của các chiến dịch.", "là nền tảng tạo nên sức mạnh tổng hợp.", "là động lực chủ yếu của các tổ chức, đoàn thể chính trị, xã hội."], "ans": "C"},
+    {"sec": "I", "q": "Nội dung nào sau đây là biểu hiện của bài học kết hợp sức mạnh dân tộc với sức mạnh thời đại?", "opts": ["Áp dụng những đặc điểm của văn hoá toàn cầu.", "Học tập mô hình văn hoá của các nước đang phát triển trên thế giới.", "Duy trì bản sắc văn hoá dân tộc, chống lại sự xâm nhập của văn hoá ngoại lai.", "Tranh thủ, tận dụng những xu thế mới từ bên ngoài."], "ans": "D"},
+    {"sec": "I", "q": "Nghệ thuật quân sự trong các cuộc kháng chiến bảo vệ Tổ quốc từ năm 1945 vẫn có giá trị trong xây dựng nền quốc phòng toàn diện hiện nay là", "opts": ["kết hợp chặt chẽ ba thứ quân (bộ đội chủ lực, bộ đội địa phương, dân quân du kích).", "kết hợp lực lượng chính quy và địa phương, lực lượng toàn dân với lực lượng du kích.", "kết hợp chặt chẽ hai đội quân (bộ đội chủ lực, bộ đội chính quy).", "kết hợp giữa mặt trận chính diện và mặt trận hậu phương."], "ans": "A"},
+    {"sec": "II", "type": "tf", "q": "Đọc đoạn tư liệu sau đây — chọn Đúng hoặc Sai cho từng ý: \"Ngày nay, trước cuộc đấu tranh của nhân dân thế giới vì hoà bình, độc lập dân tộc, dân chủ và tiến bộ xã hội, trước sự phát triển vũ bão của cuộc cách mạng khoa học và công nghệ hiện đại và quá trình quốc tế hoá mạnh mẽ nền kinh tế thế giới, càng cần phải kết hợp chặt chẽ yếu tố dân tộc với yếu tố quốc tế, yếu tố truyền thống với yếu tố hiện đại để đưa đất nước tiến lên\". (Đảng Cộng sản Việt Nam, Cương lĩnh xây dựng đất nước trong thời kì quá độ lên chủ nghĩa xã hội (năm 1991), trích trong: Đảng Cộng sản Việt Nam, Văn kiện Đại hội đại biểu toàn quốc thời kì Đổi mới, NXB Chính trị Quốc gia, Hà Nội, 2010, tr. 407)", "statements": ["Quá trình toàn cầu hoá đang diễn ra trên mọi lĩnh vực của đời sống xã hội.", "Cần kết hợp kinh tế trong nước với kinh tế thế giới trong quá trình phát triển.", "Yếu tố dân tộc và yếu tố quốc tế sẽ đóng vai trò quyết định sự phát triển của đất nước.", "Trong thời đại ngày nay, càng cần phải kết hợp giữa yếu tố dân tộc với yếu tố quốc tế."], "ans": "FTFT"}
+  ]
+}
+;
+</script>
+<!-- ============================ HẾT KHỐI ĐỀ ============================ -->
+
+<script src="exam-loader.js"></script>
+<script>
+(function () {
+  var inFrame = window.parent !== window;
+
+  function send(msg) {
+    try { window.parent.postMessage(msg, '*'); return true; } catch (e) { return false; }
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function showErrors(list) {
+    var s = document.getElementById('status');
+    s.className = 'err';
+    s.textContent = '✗ Đề chưa hợp lệ, cần sửa:';
+    var ul = el('ul');
+    list.forEach(function (m) { ul.appendChild(el('li', null, m)); });
+    s.appendChild(ul);
+  }
+
+  // Lỗi cú pháp (thiếu dấu phẩy, thiếu ngoặc...) làm khối EXAM không chạy được
+  if (typeof EXAM === 'undefined') {
+    var msg = 'File đề bị lỗi cú pháp (thường là thiếu dấu phẩy, thừa/thiếu ngoặc hoặc dấu nháy). ' +
+              'Bấm F12, chọn thẻ Console để xem dòng bị lỗi.';
+    showErrors([msg]);
+    if (inFrame) send({ type: 'exam-error', message: msg });
+    return;
+  }
+  if (typeof ExamLoader === 'undefined') {
+    showErrors(['Không tìm thấy file exam-loader.js cùng thư mục.']);
+    if (inFrame) send({ type: 'exam-error', message: 'Không tìm thấy file exam-loader.js cùng thư mục.' });
+    return;
+  }
+
+  // Khi được trang giao diện mở trong khung ẩn: gửi đề về cho trang đó
+  function sendExam() {
+    if (!send({ type: 'exam-data', exam: EXAM })) {
+      send({ type: 'exam-error', message: 'Không gửi được dữ liệu đề (đề chứa giá trị không phải chữ/số/danh sách).' });
+    }
+  }
+  if (inFrame) {
+    sendExam();
+    window.addEventListener('message', function (ev) {
+      if (ev.data && ev.data.type === 'exam-request') sendExam();
+    });
+  }
+
+  // Khi mở trực tiếp: kiểm tra đề và hiện bản xem trước
+  var r = ExamLoader.normalize(EXAM);
+  if (r.errors.length) { showErrors(r.errors); return; }
+
+  var exam = r.exam;
+  var s = document.getElementById('status');
+  s.className = 'ok';
+  s.textContent = '✓ Đề hợp lệ: ' + exam.total + ' câu · ' + exam.sectionCount + ' phần · ' + exam.minutes + ' phút';
+
+  var preview = document.getElementById('preview');
+  exam.sections.forEach(function (sec) {
+    var qs = exam.questions.filter(function (q) { return q.sec === sec.id; });
+    if (!qs.length) return;
+    preview.appendChild(el('div', 'sec-title', sec.instruction || sec.label));
+    qs.forEach(function (q) {
+      var card = el('div', 'q');
+      var t = el('div', 'qt');
+      t.appendChild(el('span', 'n', 'Q' + q.n));
+      t.appendChild(document.createTextNode(q.q || sec.hint || ''));
+      card.appendChild(t);
+      if (q.type === 'tf') {
+        q.parts.forEach(function (p) {
+          card.appendChild(el('div', 'o right', p.l + ') ' + p.text + '  → ' + (p.ans === 0 ? 'Đúng ✓' : 'Sai ✓')));
+        });
+      } else q.opts.forEach(function (o, i) {
+        var right = i === q.ans;
+        card.appendChild(el('div', 'o' + (right ? ' right' : ''), ExamLoader.LETTERS[i] + '. ' + o + (right ? '  ✓' : '')));
+      });
+      preview.appendChild(card);
+    });
+  });
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
