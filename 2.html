@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File đề kiểm tra – Đề 2: ASEAN và quan hệ của Việt Nam với ASEAN</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0b0c0e; --ink: #f0ede6; --muted: #8a8780; --line: #222327; --card: #13141a;
+      --gold: #c9a84c; --green: #3db87a; --red: #e0645a;
+    }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; padding: 2rem 1rem 4rem; }
+    main { max-width: 820px; margin: 0 auto; }
+    h1 { font-size: 1.8rem; margin-bottom: .3rem; }
+    .sub { color: var(--muted); margin-bottom: 1.5rem; }
+    .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.3rem; margin-bottom: 1.2rem; }
+    .box h2 { font-size: 1rem; color: var(--gold); margin-bottom: .5rem; }
+    .box ol { padding-left: 1.2rem; color: var(--muted); font-size: .92rem; }
+    .box li { margin-bottom: .25rem; }
+    code { background: #1d1f27; padding: 1px 6px; border-radius: 4px; font-size: .88em; color: var(--ink); }
+    #status { border-radius: 12px; padding: 1rem 1.3rem; margin-bottom: 1.5rem; font-weight: 600; }
+    #status.ok { background: rgba(61,184,122,.1); border: 1px solid rgba(61,184,122,.35); color: var(--green); }
+    #status.err { background: rgba(224,100,90,.1); border: 1px solid rgba(224,100,90,.4); color: var(--red); }
+    #status ul { margin: .5rem 0 0 1.2rem; font-weight: 400; font-size: .92rem; }
+    .sec-title { margin: 1.6rem 0 .6rem; padding: .3rem .8rem; border-left: 3px solid var(--gold); color: var(--gold); font-weight: 600; }
+    .q { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem; margin-bottom: .6rem; font-size: .93rem; }
+    .q .qt { margin-bottom: .4rem; }
+    .q .n { color: var(--gold); font-weight: 700; margin-right: .3rem; }
+    .q .o { color: var(--muted); padding-left: .6rem; }
+    .q .o.right { color: var(--green); font-weight: 600; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>📄 File đề kiểm tra</h1>
+  <p class="sub">Bộ câu hỏi riêng của Đề 2 – Chủ đề 2: ASEAN và quan hệ của Việt Nam với ASEAN. Các trang khác chỉ lo giao diện và tự đọc đề từ file này.</p>
+
+  <div class="box">
+    <h2>Cách thay đề</h2>
+    <ol>
+      <li>Mở file này bằng trình soạn thảo, sửa khối <code>const EXAM = { ... }</code> ngay bên dưới.</li>
+      <li>Mỗi câu hỏi nằm trên một dòng; <code>ans</code> là chữ cái của đáp án đúng ("A", "B", "C" hoặc "D").</li>
+      <li>Số thứ tự câu tự đánh theo vị trí, không cần gõ "Câu 1." vào nội dung.</li>
+      <li>Chỉ viết chữ thường, đừng chèn thẻ HTML hay ký tự &lt; &gt; vào nội dung.</li>
+      <li>Lưu file rồi mở lại trang này: ô bên dưới báo xanh là đề hợp lệ, báo đỏ sẽ chỉ rõ câu nào sai.</li>
+    </ol>
+  </div>
+
+  <div id="status"></div>
+  <div id="preview"></div>
+</main>
+
+<!-- ============================================================
+     KHỐI ĐỀ — CHỈ SỬA TRONG KHỐI NÀY
+     ============================================================ -->
+<script id="exam-data">
+const EXAM = {
+  "subject": "Lịch sử",
+  "grade": "Lớp 12 · Chủ đề 2 – ASEAN và quan hệ của Việt Nam với ASEAN",
+  "topics": [
+    "ASEAN",
+    "Cộng đồng ASEAN",
+    "Việt Nam và ASEAN"
+  ],
+  "minutes": 15,
+  "randomCount": 10,
+  "pickMax": 16,
+  "sections": [
+    {
+      "id": "I",
+      "label": "Phần I – Trắc nghiệm nhiều phương án",
+      "hint": "",
+      "instruction": "I. Trắc nghiệm nhiều phương án"
+    },
+    {
+      "id": "II",
+      "label": "Phần II – Đúng/Sai",
+      "hint": "",
+      "instruction": "II. Đúng/Sai"
+    }
+  ],
+  "questions": [
+    {
+      "sec": "I",
+      "q": "Bối cảnh quốc tế nào sau đây dẫn đến quá trình hình thành của Hiệp hội các quốc gia Đông Nam Á (ASEAN)?",
+      "opts": [
+        "Các nước Đông Nam Á giành được độc lập, thống nhất.",
+        "Sự ra đời của tổ chức NATO và các liên minh quân sự.",
+        "Sự ra đời của Tổ chức Hiệp ước Vác-sa-va.",
+        "Sự phát triển của xu thế khu vực hoá trên thế giới."
+      ],
+      "ans": "D"
+    },
+    {
+      "sec": "I",
+      "q": "Một trong những mục đích thành lập của ASEAN là",
+      "opts": [
+        "thúc đẩy tăng trưởng kinh tế, tiến bộ xã hội trong khu vực.",
+        "tăng cường hợp tác quốc phòng, an ninh và hình thành liên minh phòng thủ.",
+        "thành lập liên minh chính trị, quân sự chung trong khu vực Đông Nam Á.",
+        "giải quyết tranh chấp trong khu vực bằng biện pháp sử dụng vũ lực hoặc đe dọa sử dụng vũ lực."
+      ],
+      "ans": "A"
+    },
+    {
+      "sec": "I",
+      "q": "Một trong những sự kiện đánh dấu bước ngoặt của ASEAN trong giai đoạn 1967-1976 là",
+      "opts": [
+        "Hiệp ước Ba-li được kí kết.",
+        "Hiến chương ASEAN được thông qua.",
+        "ASEAN thành lập khu vực mậu dịch tự do Đông Nam Á (AFTA).",
+        "Cộng đồng ASEAN được thành lập."
+      ],
+      "ans": "A"
+    },
+    {
+      "sec": "I",
+      "q": "Ban Thư kí ASEAN được đặt tại quốc gia nào sau đây?",
+      "opts": [
+        "Gia-cac-ta (In-đô-nê-xi-a).",
+        "Băng Cốc (Thái Lan).",
+        "Hà Nội (Việt Nam).",
+        "Ma-ni-la (Phi-líp-pin)."
+      ],
+      "ans": "A"
+    },
+    {
+      "sec": "I",
+      "q": "Trong giai đoạn 1999-2015, ASEAN đạt được thành tựu quan trọng nào sau đây?",
+      "opts": [
+        "Giải quyết xong mọi tranh chấp, xung đột trong khu vực.",
+        "Phát triển số lượng thành viên từ 5 lên 10 nước.",
+        "Ra tuyên bố về khu vực hoà bình, tự do và trung lập.",
+        "Hiến chương ASEAN được thông qua."
+      ],
+      "ans": "D"
+    },
+    {
+      "sec": "I",
+      "q": "Tầm nhìn ASEAN 2020 được thông qua tại",
+      "opts": [
+        "Hội nghị cấp cao ASEAN lần thứ 5 tại Băng Cốc.",
+        "Hội nghị thành lập tổ chức ASEAN tại Băng Cốc.",
+        "Hội nghị cấp cao ASEAN lần thứ 37 tại Hà Nội.",
+        "Hội nghị cấp cao ASEAN không chính thức lần thứ hai tại Ma-lai-xi-a."
+      ],
+      "ans": "D"
+    },
+    {
+      "sec": "I",
+      "q": "Mục tiêu lớn nhất của Cộng đồng ASEAN là xây dựng",
+      "opts": [
+        "một tổ chức hợp tác liên chính phủ có liên kết sâu rộng, dựa trên cơ sở pháp lí là Hiến chương ASEAN.",
+        "một tổ chức hợp tác liên chính phủ có liên kết sâu rộng theo mô hình siêu nhà nước.",
+        "một chính phủ liên minh có liên kết sâu rộng, hướng tới một liên minh chính trị, quân sự.",
+        "một tổ chức hợp tác liên minh chính trị có liên kết sâu rộng, dựa trên cơ sở lợi ích của các nước thành viên."
+      ],
+      "ans": "A"
+    },
+    {
+      "sec": "I",
+      "q": "Một trong những nội dung chính của Cộng đồng Kinh tế ASEAN là",
+      "opts": [
+        "phát triển nguồn nhân lực có tri thức cao.",
+        "thúc đẩy chính sách cạnh tranh về kinh tế, bảo vệ người tiêu dùng.",
+        "cùng nhau xây dựng các hàng rào thuế quan cho từng quốc gia.",
+        "hướng tới xây dựng đồng tiền chung của Đông Nam Á."
+      ],
+      "ans": "B"
+    },
+    {
+      "sec": "I",
+      "q": "Một trong những nội dung định hướng hoạt động của Cộng đồng Văn hoá - Xã hội ASEAN là",
+      "opts": [
+        "tính đoàn kết và thống nhất bền lâu giữa các quốc gia và dân tộc ASEAN.",
+        "liên kết về văn hoá và bản sắc giữa các quốc gia thành viên trong khu vực.",
+        "xây dựng cơ sở hạ tầng, cơ sở vật chất, xoá đói giảm nghèo cho từng quốc gia.",
+        "chính sách an sinh xã hội, xoá đói giảm nghèo trong khu vực."
+      ],
+      "ans": "A"
+    },
+    {
+      "sec": "I",
+      "q": "Một trong những thành tựu về đối ngoại của Cộng đồng ASEAN là",
+      "opts": [
+        "sự cạnh tranh của các nước lớn ở khu vực Đông Nam Á và Đông Á.",
+        "sự hợp tác của các nước lớn ở khu vực Đông Nam Á và Đông Á.",
+        "thay đổi cấu trúc địa - văn hoá ở khu vực Đông Nam Á.",
+        "khoảng cách phát triển kinh tế giữa các nước ngày càng thu hẹp."
+      ],
+      "ans": "B"
+    },
+    {
+      "type": "tf",
+      "sec": "II",
+      "q": "Đọc đoạn tư liệu sau đây, trong mỗi ý a, b, c, d, học sinh chọn đúng hoặc sai.\n“Nhận thức được sự tồn tại của mối quan tâm lẫn nhau và các mối quan hệ hữu nghị và hợp tác khu vực, cùng với tinh thần và các mục tiêu của Hiến chương Liên hợp quốc, mong muốn xây dựng những nền tảng vững chắc cho hành động chung trong khu vực; mong muốn duy trì nền tảng ổn định, an ninh và tiến bộ hơn nữa trong khu vực Đông Nam Á, các nước Đông Nam Á có trách nhiệm chính trong việc tăng cường ổn định kinh tế và xã hội của khu vực và bảo đảm sự phát triển hoà bình và tiến bộ, quyết tâm bảo đảm sự ổn định và an ninh không có sự can thiệp từ bên ngoài dưới bất kì hình thức hoặc biện pháp nào” (Tuyên bố Băng Cốc, ngày 8-8-1967)",
+      "statements": [
+        "Tuyên bố Băng Cốc là văn kiện được đưa ra sau khi ASEAN đã được thành lập và đi vào hoạt động.",
+        "Tuyên bố Băng Cốc cho thấy một trong những mục đích thành lập của ASEAN là thúc đẩy tăng trưởng kinh tế, tiến bộ xã hội trong khu vực.",
+        "Tuyên bố Băng Cốc đóng vai trò là Hiến chương của ASEAN từ khi thành lập đến năm 2008.",
+        "Tuyên bố Băng Cốc là văn bản pháp lí để thành lập một liên minh quân sự."
+      ],
+      "ans": "FTFF"
+    },
+    {
+      "type": "tf",
+      "sec": "II",
+      "q": "Đọc đoạn tư liệu sau đây, trong mỗi ý a, b, c, d, học sinh chọn đúng hoặc sai.\n“Thái Lan, để thực hiện các tổ chức liên quốc gia của ASEAN, sẽ thiết lập bộ máy được gọi là Hội nghị hàng năm của các Ngoại trưởng sẽ được triệu tập hàng năm trên cơ sở luân phiên và được gọi là Hội nghị cấp Bộ trưởng ASEAN... Thêm nữa, Hiệp hội sẵn sàng mở rộng cho tất cả các quốc gia ở khu vực Đông Nam Á tán thành các tôn chỉ, nguyên tắc và mục đích nói trên tham gia” (Tuyên bố Băng Cốc, ngày 8-8-1967)",
+      "statements": [
+        "Đoạn tư liệu đề cập đến việc tổ chức hội nghị hàng năm của các nước Đông Nam Á tán thành các tôn chỉ, nguyên tắc và mục đích của ASEAN.",
+        "Nội dung Tuyên bố Băng Cốc cho thấy ASEAN sẵn sàng tiếp nhận những thành viên khác trong khu vực.",
+        "Tuyên bố Băng Cốc đóng vai trò là cơ sở pháp lí quan trọng nhất của ASEAN đến năm 2009.",
+        "Hiện nay, Hội nghị Bộ trưởng Ngoại giao không còn là cơ chế hoạch định chính sách cao nhất của ASEAN."
+      ],
+      "ans": "TTFT"
+    },
+    {
+      "type": "tf",
+      "sec": "II",
+      "q": "Đọc đoạn tư liệu sau đây, trong mỗi ý a, b, c, d, học sinh chọn đúng hoặc sai.\n“Không tham gia vào bất kì một chính sách hay hoạt động nào, kể cả việc sử dụng lãnh thổ của mình cho mục đích quân sự, đe doạ đến chủ quyền, toàn vẹn lãnh thổ hay sự ổn định chính trị và kinh tế của các quốc gia thành viên ASEAN; Tôn trọng sự khác biệt về văn hoá, ngôn ngữ và tôn giáo của người dân ASEAN đồng thời phấn đấu những giá trị chung trên tinh thần thống nhất trong đa dạng” (Trích: Điều 2, Hiến chương ASEAN, ngày 20-11-2007)",
+      "statements": [
+        "Nội dung tư liệu thể hiện hai mục tiêu cơ bản nhất và quan trọng nhất của ASEAN từ khi thành lập.",
+        "Nội dung tư liệu thể hiện tinh thần “thống nhất trong đa dạng” của ASEAN và Đông Nam Á.",
+        "Hiến chương ASEAN là văn kiện quan trọng của Hiệp hội các quốc gia Đông Nam Á.",
+        "Hiến chương ASEAN là cơ sở pháp lí cho hoạt động của ASEAN hiện nay."
+      ],
+      "ans": "FTTT"
+    },
+    {
+      "type": "tf",
+      "sec": "II",
+      "q": "Đọc đoạn tư liệu sau đây, trong mỗi ý a, b, c, d, học sinh chọn đúng hoặc sai.\n“Đến năm 2020, ASEAN sẽ thiết lập được một Đông Nam Á hoà bình và ổn định, ở đó mọi nước sống bình yên, những nguyên nhân xung đột đã được loại bỏ qua việc tôn trọng công lí, luật pháp và tăng cường tinh thần đoàn kết quốc gia và khu vực.... toàn bộ Đông Nam Á sẽ là một Cộng đồng ASEAN nhìn thấy được các mối liên hệ lịch sử của mình, hiểu rõ di sản văn hoá của mình và gắn bó với nhau bằng một bản sắc chung của khu vực” (Trích: Tầm nhìn ASEAN 2020)",
+      "statements": [
+        "Nội dung Tầm nhìn ASEAN 2020 hướng đến xây dựng một Cộng đồng ASEAN hoà bình và ổn định.",
+        "Đến năm 2020, theo kế hoạch, ASEAN sẽ chính thức được chuyển thành Cộng đồng ASEAN.",
+        "Những nguyên nhân xung đột đã được loại bỏ ở Đông Nam Á trước và sau năm 2020.",
+        "Tầm nhìn ASEAN 2020 hướng đến xây dựng một cộng đồng ASEAN gắn bó với nhau bằng một bản sắc chung của khu vực."
+      ],
+      "ans": "TTFT"
+    },
+    {
+      "type": "tf",
+      "sec": "II",
+      "q": "Đọc đoạn tư liệu sau đây, trong mỗi ý a, b, c, d, học sinh chọn đúng hoặc sai.\n“Cộng đồng ASEAN sẽ được thành lập gồm ba trụ cột là hợp tác chính trị và an ninh, hợp tác kinh tế và hợp tác văn hoá - xã hội, được gắn kết chặt chẽ và cùng tăng cường cho mục đích bảo đảm hoà bình, ổn định lâu dài và thịnh vượng trong khu vực” (Trích: Tuyên bố Ba-li II, năm 2003)",
+      "statements": [
+        "Chính trị và an ninh là một trong ba trụ cột của Cộng đồng ASEAN.",
+        "Cộng đồng ASEAN được thành lập năm 2003.",
+        "Cộng đồng ASEAN được thành lập trên cơ sở hợp tác chính trị, quân sự.",
+        "Một trong những mục đích của Cộng đồng ASEAN là hướng đến một khu vực Đông Nam Á phát triển thịnh vượng."
+      ],
+      "ans": "TFFT"
+    },
+    {
+      "type": "tf",
+      "sec": "II",
+      "q": "Đọc đoạn tư liệu sau đây, trong mỗi ý a, b, c, d, học sinh chọn đúng hoặc sai.\n“Liên hợp quốc đánh giá cao sự tham dự và cam kết vững chắc của ASEAN đối với chủ nghĩa đa phương và hợp tác khu vực. ASEAN có vai trò cốt lõi trong việc thúc đẩy nhân quyền, các quyền cơ bản và sự tham gia chính trị rộng rãi ở các nước thành viên để xây dựng các xã hội thực sự hoà bình, ổn định. Và ASEAN cũng đóng vai trò nòng cốt trong sự phát triển của một nền kinh tế toàn cầu vững mạnh” (Trích: Phát biểu khai mạc Hội nghị cấp cao ASEAN của Tổng Thư kí Liên hợp quốc An-tô-ni-ô Gu-tê-rét, Phnom Pênh, 2022)",
+      "statements": [
+        "ASEAN quyết định sự phát triển của kinh tế toàn cầu.",
+        "ASEAN là tổ chức khu vực phát triển công bằng nhất thế giới.",
+        "ASEAN là tổ chức hợp tác chính trị, quân sự toàn cầu.",
+        "ASEAN đóng vai trò quan trọng đối với nền kinh tế toàn cầu."
+      ],
+      "ans": "FFFT"
+    }
+  ]
+};
+</script>
+<!-- ============================ HẾT KHỐI ĐỀ ============================ -->
+
+<script src="exam-loader.js"></script>
+<script>
+(function () {
+  var inFrame = window.parent !== window;
+
+  function send(msg) {
+    try { window.parent.postMessage(msg, '*'); return true; } catch (e) { return false; }
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function showErrors(list) {
+    var s = document.getElementById('status');
+    s.className = 'err';
+    s.textContent = '✗ Đề chưa hợp lệ, cần sửa:';
+    var ul = el('ul');
+    list.forEach(function (m) { ul.appendChild(el('li', null, m)); });
+    s.appendChild(ul);
+  }
+
+  // Lỗi cú pháp (thiếu dấu phẩy, thiếu ngoặc...) làm khối EXAM không chạy được
+  if (typeof EXAM === 'undefined') {
+    var msg = 'File đề bị lỗi cú pháp (thường là thiếu dấu phẩy, thừa/thiếu ngoặc hoặc dấu nháy). ' +
+              'Bấm F12, chọn thẻ Console để xem dòng bị lỗi.';
+    showErrors([msg]);
+    if (inFrame) send({ type: 'exam-error', message: msg });
+    return;
+  }
+  if (typeof ExamLoader === 'undefined') {
+    showErrors(['Không tìm thấy file exam-loader.js cùng thư mục.']);
+    if (inFrame) send({ type: 'exam-error', message: 'Không tìm thấy file exam-loader.js cùng thư mục.' });
+    return;
+  }
+
+  // Khi được trang giao diện mở trong khung ẩn: gửi đề về cho trang đó
+  function sendExam() {
+    if (!send({ type: 'exam-data', exam: EXAM })) {
+      send({ type: 'exam-error', message: 'Không gửi được dữ liệu đề (đề chứa giá trị không phải chữ/số/danh sách).' });
+    }
+  }
+  if (inFrame) {
+    sendExam();
+    window.addEventListener('message', function (ev) {
+      if (ev.data && ev.data.type === 'exam-request') sendExam();
+    });
+  }
+
+  // Khi mở trực tiếp: kiểm tra đề và hiện bản xem trước
+  var r = ExamLoader.normalize(EXAM);
+  if (r.errors.length) { showErrors(r.errors); return; }
+
+  var exam = r.exam;
+  var s = document.getElementById('status');
+  s.className = 'ok';
+  s.textContent = '✓ Đề hợp lệ: ' + exam.total + ' câu · ' + exam.sectionCount + ' phần · ' + exam.minutes + ' phút';
+
+  var preview = document.getElementById('preview');
+  exam.sections.forEach(function (sec) {
+    var qs = exam.questions.filter(function (q) { return q.sec === sec.id; });
+    if (!qs.length) return;
+    preview.appendChild(el('div', 'sec-title', sec.instruction || sec.label));
+    qs.forEach(function (q) {
+      var card = el('div', 'q');
+      var t = el('div', 'qt');
+      t.appendChild(el('span', 'n', 'Q' + q.n));
+      t.appendChild(document.createTextNode(q.q || sec.hint || ''));
+      card.appendChild(t);
+      if (q.type === 'tf') {
+        q.parts.forEach(function (p) {
+          card.appendChild(el('div', 'o right', p.l + ') ' + p.text + '  → ' + (p.ans === 0 ? 'Đúng ✓' : 'Sai ✓')));
+        });
+      } else q.opts.forEach(function (o, i) {
+        var right = i === q.ans;
+        card.appendChild(el('div', 'o' + (right ? ' right' : ''), ExamLoader.LETTERS[i] + '. ' + o + (right ? '  ✓' : '')));
+      });
+      preview.appendChild(card);
+    });
+  });
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>

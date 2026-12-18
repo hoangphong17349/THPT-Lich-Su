@@ -13,7 +13,7 @@
 
   var selectedChapter = new URLSearchParams(global.location.search).get('chuong');
   var EXAM_FILE = selectedChapter === 'hki' ? 'de-on-tap-hki.html' :
-                  selectedChapter === '5' ? 'de-kiem-tra-chuong-5.html' : 'de-kiem-tra.html';
+                  selectedChapter === '2' ? '2.html' : '1.html';
   var TIMEOUT_MS = 6000;
   var LETTERS = ['A', 'B', 'C', 'D'];
   var DEFAULT_RANDOM = 10;              // số câu của chế độ ngẫu nhiên
