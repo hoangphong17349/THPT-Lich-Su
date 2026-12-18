@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>File đề kiểm tra</title>
+  <title>File đề kiểm tra – Lịch sử 12: Trật tự thế giới sau Chiến tranh lạnh</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -34,7 +34,7 @@
 <body>
 <main>
   <h1>📄 File đề kiểm tra</h1>
-  <p class="sub">Đây là nơi duy nhất cần sửa khi muốn thay đề. Các trang khác chỉ lo giao diện và tự đọc đề từ file này.</p>
+  <p class="sub">Bộ câu hỏi: Trật tự thế giới sau Chiến tranh lạnh (Liên hợp quốc, Chiến tranh lạnh, đa cực). Các trang khác chỉ lo giao diện và tự đọc đề từ file này.</p>
 
   <div class="box">
     <h2>Cách thay đề</h2>
@@ -56,71 +56,104 @@
      ============================================================ -->
 <script id="exam-data">
 const EXAM = {
-  // ---- Thông tin chung (hiện ở trang chủ và đầu các trang làm bài) ----
-  subject: "Hóa học",
-  grade: "Lớp 12 · Chương 4",
-  topics: ["đại cương polime", "cao su – tơ sợi"],
-  minutes: 45,           // thời gian làm trọn bộ đề (phút)
-  // randomCount: 10,    // (tuỳ chọn) số câu mỗi lượt ở chế độ ngẫu nhiên, mặc định 10
-  pickMax: 44,           // (tuỳ chọn) số câu tối đa ở chế độ tự chọn, mặc định 20
-
-  // ---- Các phần thi ----
-  // id: mã phần (các câu hỏi bên dưới trỏ về đây bằng "sec")
-  // label: tên ngắn hiện ở thanh tiến độ | hint: gợi ý thêm sau đề (có thể để "")
-  // instruction: dòng yêu cầu hiện ở đầu phần trong trang làm toàn bộ
-  sections: [
-    { id: "I",  label: "Phần I – Polime, cao su, tơ sợi", hint: "",
-      instruction: "I. Chọn đáp án đúng nhất trong các câu sau." }
+  "subject": "Lịch sử",
+  "grade": "Lớp 12 · Trật tự thế giới sau Chiến tranh lạnh",
+  "topics": ["Liên hợp quốc", "Chiến tranh lạnh", "trật tự thế giới hai cực - đa cực"],
+  "minutes": 15,
+  "randomCount": 10,
+  "pickMax": 33,
+  "sections": [
+    { "id": "I", "label": "Phần I – Trắc nghiệm nhiều phương án", "hint": "", "instruction": "I. Trắc nghiệm nhiều phương án" },
+    { "id": "II", "label": "Phần II – Đúng/Sai", "hint": "", "instruction": "II. Đúng/Sai" }
   ],
+  "questions": [
+    { "sec": "I", "q": "Bối cảnh lịch sử nào sau đây dẫn đến sự hình thành Liên hợp quốc?",
+      "opts": ["Liên Xô và Mỹ thực hiện Chiến tranh lạnh.", "Chiến tranh thế giới thứ hai bắt đầu diễn ra ác liệt.", "Nhu cầu xác lập một tổ chức quốc tế nhằm duy trì hòa bình và trật tự thế giới sau chiến tranh.", "Các nước thắng trận trong chiến tranh thế giới thứ nhất phân chia phạm vi ảnh hưởng trên toàn cầu."],
+      "ans": "C" },
+    { "sec": "I", "q": "Sự kiện nào sau đây đánh dấu việc Liên hợp quốc chính thức được thành lập?",
+      "opts": ["Tháng 1/1942 đại diện các nước: Mỹ, Anh, Liên Xô, Trung Quốc và 22 nước khác ký bản tuyên bố Liên Hợp Quốc.", "Từ tháng 04 đến tháng 6 năm 1945 đại diện 50 nước thông qua Hiến Chương Liên hợp quốc.", "Ngày 24/10/1945 các nước thành viên phê chuẩn Hiến Chương Liên hợp quốc.", "Tháng 2 năm 1945, Liên Xô, Mỹ, Anh thống nhất thành lập Liên hợp quốc."],
+      "ans": "C" },
+    { "sec": "I", "q": "Nội dung nào sau đây là mục tiêu hoạt động của Liên hợp quốc?",
+      "opts": ["Xây dựng một tổ chức Liên hợp quốc vững mạnh về quân sự và thịnh vượng về kinh tế.", "Hợp tác quốc tế trong việc giải quyết các vấn đề quốc tế về kinh tế, xã hội, văn hoá.", "Giải quyết thành công vấn đề an sinh, xã hội của từng quốc gia.", "Liên kết các quốc gia thành các trung tâm kinh tế - văn hoá."],
+      "ans": "B" },
+    { "sec": "I", "q": "Trật tự thế giới hai cực I-an-ta được hình thành trong bối cảnh nào sau đây?",
+      "opts": ["Các nước Đồng minh muốn nhanh chóng đánh bại hoàn toàn chủ nghĩa phát xít.", "Chiến tranh thế giới thứ hai đã kết thúc ở châu Á và châu Phi.", "Sau Chiến tranh thế giới thứ hai, các nước Đồng minh tổ chức lại thế giới.", "Sau Chiến tranh thế giới thứ hai, các nước Đồng minh phân chia quyền lợi."],
+      "ans": "C" },
+    { "sec": "I", "q": "Tháng 2-1945, tại thành phố I-an-ta (Liên Xô), ba cường quốc Liên Xô, Mỹ, Anh đã",
+      "opts": ["thành lập Tổ chức Hiệp ước Bắc Đại Tây Dương (NATO).", "thành lập Hội Quốc liên để duy trì hoà bình và an ninh quốc tế.", "thoả thuận về việc phân chia phạm vi ảnh hưởng giữa các nước lớn.", "phân chia phạm vi ảnh hưởng của Mỹ và Liên Xô ở châu Phi."],
+      "ans": "C" },
+    { "sec": "I", "q": "Nội dung nào sau đây là mục tiêu của Mỹ khi phát động Chiến tranh lạnh (1947)?",
+      "opts": ["Đàn áp phong trào giải phóng dân tộc ở các nước thuộc địa.", "Chống lại các lực lượng khủng bố ở châu Âu.", "Chống lại Liên Xô và các nước Đông Âu.", "Thiết lập khối kinh tế ở các nước Đông Âu."],
+      "ans": "C" },
+    { "sec": "I", "q": "Những năm 70 của thế kỉ XX, thế giới xuất hiện xu thế nào sau đây ảnh hưởng đến cục diện của Chiến tranh lạnh?",
+      "opts": ["Đa quốc gia.", "Hoà hoãn Đông - Tây.", "Công nghiệp hoá.", "Đơn cực."],
+      "ans": "B" },
+    { "sec": "I", "q": "Khái niệm \"đa cực\" được hiểu là",
+      "opts": ["trạng thái địa - văn hoá toàn cầu với nhiều trung tâm quyền lực chi phối.", "một trật tự mới với vai trò vượt trội của Mỹ, chi phối các nước khác.", "một trật tự thế giới mà các nước vừa và nhỏ có vai trò quyết định.", "trạng thái địa - chính trị toàn cầu với nhiều trung tâm quyền lực chi phối."],
+      "ans": "D" },
+    { "sec": "I", "q": "Nội dung nào sau đây là biểu hiện của xu thế đa cực?",
+      "opts": ["Các trung tâm quyền lực vươn lên, khẳng định sức mạnh về kinh tế, quân sự, chính trị đối với thế giới.", "Các nước tăng cường chạy đua về kinh tế và quân sự, hình thành các liên minh xuyên lục địa.", "Sự lớn mạnh của Trung Quốc trước cải cách, mở cửa, đe doạ đến vị trí số 1 của Mỹ.", "Các nước trong khối NATO liên kết với nhau tạo ra sức mạnh quân sự vượt trội."],
+      "ans": "A" },
 
-  // ---- Câu hỏi: mỗi câu một dòng, số thứ tự (Câu 1, 2, ...) tự đánh theo thứ tự ----
-  // sec: mã phần | q: nội dung câu (có thể để "") | opts: các đáp án | ans: chữ cái đáp án đúng
-  questions: [
-    // ===== PHẦN I – POLIME, CAO SU, TƠ SỢI =====
-    { sec: "I", q: "Hợp chất nào sau đây không thể tham gia phản ứng trùng hợp?", opts: ["axit aminoaxetic", "caprolactam", "metyl metacrylat", "buta-1,3-đien"], ans: "A" },
-    { sec: "I", q: "Hợp chất hoặc cặp hợp chất nào sau đây không thể tham gia phản ứng trùng ngưng?", opts: ["phenol và fomanđehit", "buta-1,3-đien và stiren", "axit adipic và hexametylenđiamin", "axit omega-aminocaproic"], ans: "B" },
-    { sec: "I", q: "Loại cao su nào sau đây là kết quả của phản ứng đồng trùng hợp?", opts: ["cao su buna", "cao su buna-N", "cao su isopren", "cao su clopren"], ans: "B" },
-    { sec: "I", q: "Polime nào sau đây thực tế không sử dụng làm chất dẻo?", opts: ["poli(metyl metacrylat)", "cao su buna", "poli(vinyl clorua)", "poli(phenol fomanđehit)"], ans: "B" },
-    { sec: "I", q: "Loại tơ nào sau đây thường dùng để dệt vải may quần áo ấm hoặc bện thành sợi \"len\" dệt áo rét?", opts: ["tơ capron", "tơ nilon 6-6", "tơ lapsan", "tơ nitron"], ans: "D" },
-    { sec: "I", q: "Tơ nilon 6-6 là:", opts: ["hexancloroclohexan", "poliamit của axit epsilon-aminocaproic", "poliamit của axit adipic và hexametylenđiamin", "polieste của axit adipic và etylen glycol"], ans: "C" },
-    { sec: "I", q: "Dùng polivinyl axetat có thể làm được vật liệu nào sau đây?", opts: ["chất dẻo", "cao su", "tơ", "keo dán"], ans: "D" },
-    { sec: "I", q: "Trong các polime sau: tơ tằm, sợi bông, len, tơ enang, tơ visco, tơ nilon 6-6, tơ axetat. Loại tơ có nguồn gốc xenlulozơ là:", opts: ["sợi bông, tơ axetat, tơ visco", "tơ tằm, sợi bông, nilon 6-6", "sợi bông, nilon 6-6", "tơ visco, nilon 6-6, tơ axetat"], ans: "A" },
-    { sec: "I", q: "Phản ứng trùng hợp là phản ứng:", opts: ["cộng hợp liên tiếp phân tử nhỏ (monome) giống nhau thành một phân tử lớn (polime)", "cộng hợp liên tiếp phân tử nhỏ (monome) giống nhau thành một phân tử lớn (polime) và giải phóng phân tử nhỏ", "cộng hợp liên tiếp phân tử nhỏ (monome) thành một phân tử lớn (polime) và giải phóng phân tử nhỏ", "cộng hợp liên tiếp phân tử nhỏ (monome) giống nhau hoặc gần giống nhau thành một phân tử lớn (polime)"], ans: "D" },
-    { sec: "I", q: "Chất nào sau đây tạo phản ứng trùng ngưng?", opts: ["ancol etylic và hexametylenđiamin", "axit amino enantoic", "axit stearic và etylen glycol", "axit oleic và glixerol"], ans: "B" },
-    { sec: "I", q: "Tơ sợi axetat được sản xuất từ:", opts: ["visco", "vinyl axetat", "axeton", "este của xenlulozơ và axit axetic"], ans: "D" },
-    { sec: "I", q: "Sự kết hợp các phân tử nhỏ (monome) thành phân tử lớn (polime) đồng thời có loại ra các phân tử nhỏ (như: nước, amoniac, hiđro clorua,...) được gọi là:", opts: ["sự peptit hóa", "sự polime hóa", "sự tổng hợp", "sự trùng ngưng"], ans: "D" },
-    { sec: "I", q: "Tơ enang được tổng hợp từ nguyên liệu nào sau đây?", opts: ["NH2-(CH2)3-COOH", "NH2-(CH2)4-COOH", "NH2-(CH2)5-COOH", "NH2-(CH2)6-COOH"], ans: "D" },
-    { sec: "I", q: "Khi phân tích polistiren ta được monome nào sau đây?", opts: ["C2H2", "CH3-CH=CH2", "C6H5-CH=CH2", "CH2=CH-CH=CH2"], ans: "C" },
-    { sec: "I", q: "Hợp chất có CTCT: [-NH-(CH2)5-CO-]n có tên là:", opts: ["tơ enang", "tơ capron", "tơ nilon", "tơ lapsan"], ans: "B" },
-    { sec: "I", q: "Hợp chất có CTCT là: [-NH-(CH2)6-NH-CO-(CH2)4-CO-]n có tên là:", opts: ["tơ enang", "tơ nilon 6-6", "tơ capron", "tơ lapsan"], ans: "B" },
-    { sec: "I", q: "Hợp chất có CTCT là: [-O-(CH2)2-OOC-C6H4-CO-]n có tên là:", opts: ["tơ enang", "tơ nilon", "tơ capron", "tơ lapsan"], ans: "D" },
-    { sec: "I", q: "Tơ visco thuộc loại:", opts: ["tơ thiên nhiên có nguồn gốc thực vật", "tơ tổng hợp", "tơ thiên nhiên có nguồn gốc động vật", "tơ nhân tạo"], ans: "D" },
-    { sec: "I", q: "Chất nào sau đây không là polime?", opts: ["tinh bột", "thủy tinh hữu cơ", "isopren", "xenlulozơ triaxetat"], ans: "C" },
-    { sec: "I", q: "Polime nào sau đây có dạng phân nhánh?", opts: ["poli(vinyl clorua)", "amilopectin", "polietylen", "poli(metyl metacrylat)"], ans: "B" },
-    { sec: "I", q: "Polime nào có thể tham gia phản ứng cộng hiđro?", opts: ["poli propen", "cao su buna", "polivinyl clorua", "nilon 6-6"], ans: "B" },
-    { sec: "I", q: "Polime nào có thể thủy phân trong dung dịch kiềm?", opts: ["tơ capron", "polistiren", "teflon", "poli(phenol fomanđehit)"], ans: "A" },
-    { sec: "I", q: "Polime nào vừa có thể cho phản ứng cộng với H2, vừa có thể bị thủy phân trong dung dịch bazơ?", opts: ["xenlulozơ trinitrat", "cao su buna-N", "cao su clopren", "thủy tinh hữu cơ"], ans: "B" },
-    { sec: "I", q: "Đặc điểm cấu tạo của monome tham gia phản ứng trùng ngưng là:", opts: ["phải có liên kết bội", "phải có 2 nhóm chức trở lên có thể cho ngưng tụ", "phải có nhóm -NH2", "phải có nhóm -OH"], ans: "B" },
-    { sec: "I", q: "Tìm phát biểu sai:", opts: ["tơ visco là tơ thiên nhiên", "tơ nilon 6-6 là tơ tổng hợp", "tơ hóa học gồm tơ nhân tạo và tơ tổng hợp", "tơ tằm là tơ thiên nhiên"], ans: "A" },
-    { sec: "I", q: "Tìm câu đúng:", opts: ["phân tử polime do nhiều mắt xích liên kết tạo nên", "monome và mắt xích trong phân tử polime chỉ là một", "sợi xenlulozơ có thể bị depolime hóa khi bị đun nóng", "cao su lưu hóa là polime thiên nhiên của isopren"], ans: "A" },
-    { sec: "I", q: "Polime nào có tính cách điện tốt, bền, làm ống dẫn nước, vải che mưa,...?", opts: ["cao su thiên nhiên", "polivinyl clorua", "polietylen", "thủy tinh hữu cơ"], ans: "B" },
-    { sec: "I", q: "Chỉ ra chất không phải là polime:", opts: ["amilozơ", "xenlulozơ", "thủy tinh hữu cơ", "lipit"], ans: "D" },
-    { sec: "I", q: "Cho: cao su buna, amilopectin, xenlulozơ, cao su clopren, tơ nilon, teflon. Có bao nhiêu polime thiên nhiên?", opts: ["1", "2", "3", "4"], ans: "B" },
-    { sec: "I", q: "Loại chất nào sau đây không phải là polime tổng hợp?", opts: ["teflon", "tơ capron", "tơ tằm", "tơ nilon"], ans: "C" },
-    { sec: "I", q: "Cho: poli(vinylclorua), xenlulozơ, amilozơ, amilopectin. Có bao nhiêu polime có cấu trúc mạch thẳng?", opts: ["1", "2", "3", "4"], ans: "C" },
-    { sec: "I", q: "Polime nào có cấu trúc dạng phân nhánh?", opts: ["xenlulozơ", "amilopectin", "cao su lưu hóa", "cả A, B, C"], ans: "B" },
-    { sec: "I", q: "Polime nào không tan trong mọi dung môi và bền vững nhất về mặt hóa học?", opts: ["PVC", "cao su lưu hóa", "teflon", "tơ nilon"], ans: "C" },
-    { sec: "I", q: "Polime không có nhiệt độ nóng chảy do:", opts: ["polime có phân tử khối lớn", "polime có lực liên kết giữa các phân tử lớn", "polime là hỗn hợp nhiều phân tử có phân tử khối lớn", "cả A, B, C"], ans: "C" },
-    { sec: "I", q: "Polime nào có thể tham gia phản ứng cộng?", opts: ["polietilen", "cao su tự nhiên", "teflon", "thủy tinh hữu cơ"], ans: "B" },
-    { sec: "I", q: "Polime nào được tổng hợp từ phản ứng trùng hợp?", opts: ["cao su lưu hóa", "cao su buna", "tơ nilon", "cả A, B, C"], ans: "B" },
-    { sec: "I", q: "Polime nào được tổng hợp từ phản ứng trùng hợp?", opts: ["tơ tằm", "tơ capron", "tơ nilon", "cả A, B, C"], ans: "B" },
-    { sec: "I", q: "Để tiết kiệm polime, tăng đặc tính của chất dẻo, người ta cho vào:", opts: ["chất hóa dẻo", "chất độn", "chất phụ gia", "polime thiên nhiên"], ans: "B" },
-    { sec: "I", q: "Thành phần chính của nhựa bakelit là:", opts: ["polistiren", "poli(vinyl clorua)", "nhựa phenol fomanđehit", "poli(metyl metacrylat)"], ans: "C" },
-    { sec: "I", q: "Những polime thiên nhiên hoặc tổng hợp kéo thành sợi dài, mảnh gọi là:", opts: ["chất dẻo", "cao su", "tơ", "sợi"], ans: "C" },
-    { sec: "I", q: "Polime có phản ứng:", opts: ["phân cắt mạch", "giữ nguyên mạch", "phát triển mạch", "cả A, B, C"], ans: "D" },
-    { sec: "I", q: "Tơ nitron thuộc loại tơ:", opts: ["poliamit", "polieste", "vinylic", "thiên nhiên"], ans: "C" },
-    { sec: "I", q: "Dãy gồm các polime đều tác dụng với dung dịch NaOH đun nóng:", opts: ["tinh bột, tơ tằm, poli(vinyl axetat)", "tơ capron, poli(vinyl axetat)", "poli(vinyl axetat), xenlulozơ, tơ nilon 6-6", "tơ clorin, poli(metyl metacrylat), polietilen"], ans: "B" },
-    { sec: "I", q: "Polime X có công thức (-NH-(CH2)5-CO-)n. Phát biểu không đúng:", opts: ["X thuộc poliamit", "X có thể kéo sợi", "X chỉ được tạo ra từ phản ứng trùng ngưng", "phần trăm khối lượng C trong X không thay đổi"], ans: "C" }
+    { "sec": "II", "type": "tf",
+      "q": "Đọc đoạn tư liệu: \"Tất cả các quốc gia thành viên Liên hợp quốc đều phải làm tròn những nghĩa vụ mà họ phải đảm nhận theo Hiến chương này để được bảo đảm hưởng toàn bộ các quyền và ưu đãi do tư cách thành viên mà có: Tất cả các thành viên của Liên hợp quốc giải quyết các tranh chấp quốc tế của họ bằng biện pháp hoà bình, sao cho không tổn hại đến hoà bình, an ninh quốc tế và công lí.\" (Trích: Điều 2, Hiến chương Liên hợp quốc, ngày 24-10-1945) — Chọn Đúng hoặc Sai cho từng ý:",
+      "statements": [
+        "Đoạn tư liệu thể hiện mục tiêu hoạt động cơ bản của Liên hợp quốc là các quốc gia làm tròn nghĩa vụ đối với tổ chức này.",
+        "Đoạn tư liệu cho thấy một trong những nguyên tắc hoạt động của Liên hợp quốc là các quốc gia thành viên thực hiện những nghĩa vụ đảm nhận theo Hiến chương Liên hợp quốc.",
+        "Đoạn tư liệu là văn bản pháp lí giúp Liên hợp quốc ngăn chặn mọi xung đột giữa các thành viên từ khi tổ chức này thành lập.",
+        "Mặc dù Liên hợp quốc có những nguyên tắc hoạt động chặt chẽ, nhưng hiện nay giữa một số quốc gia thành viên vẫn diễn ra chiến tranh, xung đột."
+      ],
+      "ans": "FTFT" },
+
+    { "sec": "II", "type": "tf",
+      "q": "Đọc đoạn tư liệu: \"Năm 1960, Đại hội đồng Liên hợp quốc đã thông qua bản Tuyên ngôn về thủ tiêu hoàn toàn chủ nghĩa thực dân, trao trả độc lập cho các quốc gia và dân tộc thuộc địa. Đó là một sự kiện chính trị quan trọng. Như thế, Tuyên ngôn đã khẳng định các nước thực dân đã vi phạm nguyên tắc quan trọng nhất của luật pháp quốc tế; khẳng định rõ ràng cơ sở pháp lí quốc tế của cuộc đấu tranh giành độc lập của các dân tộc bị áp bức.\" — Chọn Đúng hoặc Sai cho từng ý:",
+      "statements": [
+        "Liên hợp quốc đã đưa ra văn bản quan trọng nhằm thủ tiêu hệ thống thuộc địa của chủ nghĩa thực dân trên thế giới.",
+        "Bản Tuyên ngôn của Liên hợp quốc đã có tác động tiêu cực đến phong trào đấu tranh giải phóng ở các nước thuộc địa và phụ thuộc trên thế giới.",
+        "Lực lượng gìn giữ hoà bình của Liên hợp quốc giúp tổ chức này thực thi nhiệm vụ bảo vệ nền hoà bình của các nước thuộc địa.",
+        "Đây là một trong những văn bản quan trọng thể hiện vai trò và đóng góp của Liên hợp quốc vì sự tiến bộ của nhân loại."
+      ],
+      "ans": "TFFT" },
+
+    { "sec": "II", "type": "tf",
+      "q": "Cho bảng dữ kiện về nguyên nhân sự sụp đổ Trật tự thế giới hai cực I-an-ta — Chọn Đúng hoặc Sai cho từng ý:",
+      "statements": [
+        "Trật tự hai cực I-an-ta sụp đổ là do sự phát triển mạnh mẽ của nền kinh tế Mỹ và Tây Âu từ sau Chiến tranh thế giới thứ hai.",
+        "Xu thế toàn cầu hoá khiến cho tình trạng chạy đua vũ trang của Mỹ và Liên Xô không còn phù hợp.",
+        "Trật tự thế giới hai cực I-an-ta sụp đổ gắn liền với sự khủng hoảng và suy yếu của Liên Xô.",
+        "Sự vươn lên của các nước đang phát triển khiến cho Mỹ suy yếu, không còn đủ sức chạy đua kinh tế."
+      ],
+      "ans": "FTTF" },
+
+    { "sec": "II", "type": "tf",
+      "q": "Đọc đoạn tư liệu: \"Bài học của thời kì Chiến tranh lạnh đã chứng tỏ phương thức quan hệ quốc tế lấy đối đầu chính trị - quân sự là chủ yếu không còn phù hợp, phải chịu nhiều tổn thất hoặc thất bại như hai nước Xô - Mỹ và một bị thương, một bị mất. Trong khi đó, phương thức lấy hợp tác và cạnh tranh về kinh tế - chính trị là chính lại thu được nhiều tiến bộ, kết quả như các nước Đức, Nhật và NICs. Sự hưng thịnh hay suy vong của một quốc gia quyết định bởi sức mạnh tổng hợp của quốc gia đó, mà chủ yếu là thực lực kinh tế và khoa học - kĩ thuật.\" — Chọn Đúng hoặc Sai cho từng ý:",
+      "statements": [
+        "Hợp tác về kinh tế - chính trị làm suy yếu tiềm lực phát triển của từng nước.",
+        "Tình trạng đối đầu về chính trị - quân sự của Mỹ và Liên Xô trong Chiến tranh lạnh khiến cho hai nước chịu nhiều tổn thất.",
+        "Thực lực kinh tế và khoa học - kĩ thuật có vai trò quan trọng đối với sự phát triển của một quốc gia.",
+        "Đoạn tư liệu thể hiện xu thế phát triển chính của thế giới sau Chiến tranh lạnh."
+      ],
+      "ans": "FTTT" },
+
+    { "sec": "II", "type": "tf",
+      "q": "Cho bảng dữ kiện về một số trung tâm quyền lực thế giới — Chọn Đúng hoặc Sai cho từng ý:",
+      "statements": [
+        "Sau Chiến tranh lạnh, Mỹ vẫn là cường quốc số một thế giới và quyết định toàn bộ quan hệ quốc tế.",
+        "Liên minh châu Âu, Nhật Bản đều vươn lên và trở thành các trung tâm kinh tế lớn của thế giới.",
+        "Trung Quốc trỗi dậy mạnh mẽ và trở thành một cực quan trọng trong xu thế đa cực của quan hệ quốc tế.",
+        "Nhật Bản, Trung Quốc, Liên bang Nga trở thành các cường quốc, dẫn đến tình trạng đối đầu căng thẳng giữa các nước này."
+      ],
+      "ans": "FTTT" },
+
+    { "sec": "II", "type": "tf",
+      "q": "Đọc đoạn tư liệu: \"Trật tự thế giới mới này được hình thành như thế nào, còn tuỳ thuộc ở nhiều nhân tố: Sự phát triển về thực lực kinh tế, chính trị, quân sự của các cường quốc Mỹ, Nga, Trung Quốc, Anh, Pháp, Nhật Bản, Đức trong cuộc chạy đua về sức mạnh quốc gia tổng hợp... Sự lớn mạnh của lực lượng cách mạng thế giới (sự thành bại của công cuộc cải cách, đổi mới ở các nước xã hội chủ nghĩa...); Sự phát triển của cách mạng khoa học - kĩ thuật sẽ còn tiếp tục tạo ra những đột phá và biến chuyển trên cục diện thế giới.\" — Chọn Đúng hoặc Sai cho từng ý:",
+      "statements": [
+        "Đoạn tư liệu trên đề cập đến nội dung chính là Trật tự thế giới hai cực I-an-ta.",
+        "Anh, Pháp ngày càng trở thành những cực lớn nhất trong trật tự thế giới đa cực từ sau Chiến tranh thế giới thứ hai.",
+        "Sự phát triển của cách mạng khoa học - kĩ thuật là nhân tố tác động đến sự hình thành trật tự thế giới mới.",
+        "Sức mạnh tổng hợp của các cường quốc Mỹ, Nga, Trung Quốc, Anh, Pháp, Nhật Bản, Đức sẽ góp phần định hình trật tự thế giới mới."
+      ],
+      "ans": "FFTT" }
   ]
 };
 </script>
@@ -206,5 +239,3 @@ const EXAM = {
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
-</body>
-</html>
